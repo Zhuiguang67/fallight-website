@@ -27,7 +27,7 @@ export function usePageTransition() {
       if (!reduced.matches && page.animate) {
         fade = page.animate(
           { opacity: [0, 1] },
-          { duration: 220, easing: "ease-out" },
+          { duration: 600, easing: "ease-out" },
         );
       }
     }
@@ -42,7 +42,7 @@ export function usePageTransition() {
       fade = page.animate(
         { opacity: [opacity, 0] },
         {
-          duration: 150 * opacity,
+          duration: 400 * opacity,
           easing: "ease-in",
           fill: "forwards",
         },

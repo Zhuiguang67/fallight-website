@@ -16,6 +16,7 @@ test("initial fade, section-to-section navigation and browser history", async ({
     });
   });
   await page.goto("/");
+  await expect(page.locator("#root")).toHaveCSS("animation-duration", "1s");
   await expect(page.locator("html")).toHaveAttribute(
     "data-entry",
     "first-visit",
@@ -23,19 +24,25 @@ test("initial fade, section-to-section navigation and browser history", async ({
   await expect(page.locator("#root")).toHaveCSS("opacity", "1");
 
   // Sample real rendered frames on either side of the content swap.
-  const frames = await page.evaluate(async () => {
+  const { frames, durations } = await page.evaluate(async () => {
     const page = document.querySelector(".page")!;
     const samples: [string, number][] = [];
+    const durations = new Set<number>();
     document.querySelector<HTMLAnchorElement>('a[href="#tools"]')!.click();
-    for (let i = 0; i < 120; i++) {
+    const deadline = performance.now() + 3000;
+    while (performance.now() < deadline) {
       await new Promise(requestAnimationFrame);
       const title = document.querySelector("h1")!.textContent!;
       const opacity = Number(getComputedStyle(page).opacity);
+      for (const animation of page.getAnimations()) {
+        durations.add(Number(animation.effect?.getTiming().duration));
+      }
       samples.push([title, opacity]);
       if (title === "工具箱" && opacity === 1) break;
     }
-    return samples;
+    return { frames: samples, durations: [...durations] };
   });
+  expect(durations).toEqual([400, 600]);
   for (const name of ["Fallight.", "工具箱"]) {
     expect(
       frames.some(

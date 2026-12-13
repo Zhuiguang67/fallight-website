@@ -20,7 +20,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   #root:not(:empty) {
-    animation: first-visit 420ms ease-out;
+    animation: first-visit 1s ease-out;
   }
 }
 @keyframes first-visit {
