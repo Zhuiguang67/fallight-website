@@ -1,0 +1,118 @@
+import { useState, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Sun,
+  Moon,
+  ArrowUpRight,
+  ArrowLeft,
+  BookOpen,
+  FlaskConical,
+  Package,
+  Toolbox,
+} from "lucide-react";
+import { Landscape } from "./Landscape";
+import "./style.css";
+const sections = [
+  ["tools", "工具箱", "日常开发与效率小工具", Toolbox, "#d97732"],
+  ["notes", "知识库", "学习笔记与技术经验", BookOpen, "#498a76"],
+  ["lab", "实验室", "创意原型与交互实验", FlaskConical, "#8766bc"],
+  ["releases", "软件发布中心", "软件下载与版本记录", Package, "#4a81be"],
+] as const;
+const media = matchMedia("(prefers-color-scheme: dark)");
+function App() {
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
+  const [system, setSystem] = useState(media.matches);
+  const [hash, setHash] = useState(location.hash);
+  const dark = theme ? theme === "dark" : system;
+  const current = sections.find(([id]) => hash === "#" + id);
+  useEffect(() => {
+    function change() {
+      setSystem(media.matches);
+    }
+    function navigate() {
+      setHash(location.hash);
+      window.scrollTo(0, 0);
+    }
+    media.addEventListener("change", change);
+    window.addEventListener("hashchange", navigate);
+    return () => {
+      media.removeEventListener("change", change);
+      window.removeEventListener("hashchange", navigate);
+    };
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }, [dark]);
+  function toggle() {
+    const next = dark ? "light" : "dark";
+    setTheme(next);
+    try {
+      localStorage.theme = next;
+    } catch {}
+  }
+  return (
+    <>
+      <header>
+        <a href="#" className="brand">
+          <img width="34" alt="" src="/mark.svg" />
+          Fallight
+        </a>
+        <a href="https://github.com/Zhuiguang67">
+          GitHub <ArrowUpRight size={16} />
+        </a>
+        <button
+          aria-label={dark ? "切换浅色模式" : "切换深色模式"}
+          onClick={toggle}
+        >
+          {dark ? <Sun /> : <Moon />}
+        </button>
+      </header>
+      <main>
+        <section>
+          <Landscape dark={dark} />
+          <div className="intro">
+            {current ? (
+              <>
+                <a href="#">
+                  <ArrowLeft size={18} />
+                  返回首页
+                </a>
+                <h1 className="small">{current[1]}</h1>
+                <p>{current[2]} · 正在筹备中</p>
+              </>
+            ) : (
+              <>
+                <strong>你好，我是追光</strong>
+                <h1>
+                  Fallight<span>.</span>
+                </h1>
+                <p>在这里，记录学习的足迹，分享自己做的小工具。</p>
+              </>
+            )}
+          </div>
+        </section>
+        <h2>探索空间</h2>
+        <nav>
+          {sections.map(([id, title, description, Icon, color]) => (
+            <a
+              key={id}
+              href={"#" + id}
+              aria-current={current?.[0] === id ? "page" : undefined}
+            >
+              <i style={{ color }}>
+                <Icon />
+              </i>
+              <ArrowUpRight className="arrow" size={19} />
+              <b>{title}</b>
+              <small>{description}</small>
+            </a>
+          ))}
+        </nav>
+      </main>
+      <footer>
+        © {new Date().getFullYear()} Fallight <span>fallight.top</span>
+      </footer>
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

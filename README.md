@@ -1,2 +1,35 @@
-# fallight-website
-Fallight Personal Website
+# Fallight
+
+[fallight.top](https://fallight.top) 的个人主页。前端使用 React、TypeScript 与 Vite，Cloudflare Workers Static Assets 直接提供静态文件。无需数据库、后端脚本或运行时密钥。
+
+## 本地开发
+
+使用 Node.js 24 和 npm。在仓库根目录执行以下命令。
+
+```sh
+npm ci
+npm run dev
+```
+
+打开 Vite 输出的地址。首页首次跟随系统配色，手动选择后偏好保存在当前浏览器。修改 src/main.tsx 中的 sections 和对应内容即可扩展模块。工具箱、知识库、实验室和软件发布中心目前是占位页，分别使用 #tools、#notes、#lab 和 #releases。链接可收藏，刷新时无需服务器重写。山景绘制逻辑在 src/Landscape.tsx，响应式布局和主题颜色在 src/style.css。
+
+## 发布前检查
+
+```sh
+npm run build
+npm test
+npm run check:worker
+```
+
+构建先检查类型，再生成 dist。Playwright 自动启动生产预览服务，需要本机有 Edge 且 4175 端口空闲。其他系统可执行 `npx playwright install chromium` 并设置环境变量 `BROWSER_CHANNEL=chromium`。测试覆盖 360、768、1440 像素宽度、主题记忆及四个模块导航。最后一步用 Wrangler 模拟部署，不上传文件。手动预览用 `npm run preview`。
+
+## Cloudflare 部署
+
+1. 在 Workers & Pages 打开已连接的 Worker，确认源仓库为 Zhuiguang67/fallight-website，生产分支为 main，根目录为仓库根目录。若只授权了 GitHub，先在免费计划下从该仓库创建 Worker。避免重复创建。
+2. 核对 Worker 名称与 wrangler.jsonc 的 fallight-website 一致。已有名称不同时先让配置匹配现有 Worker。使用 Node.js 24，启用自动安装依赖，构建命令填 `npm run build`，部署命令填 `npx wrangler deploy`。静态目录已配置为 ./dist。
+3. 若已启用自动构建，推送 main 后在 Builds 查看提交号与日志。检查部署预览地址的首页、主题及模块链接。失败时查看构建日志，必要时在 Deployments 回滚到上一个正常版本，并在 Git 中修复后再推送。
+4. 若根域名尚未绑定，在 Worker 的 Settings → Domains & Routes 添加自定义域名 fallight.top。先确认根域名没有冲突的现有业务，遇到覆盖提示先停止核对。仅绑定根域名，保留 dsh.fallight.top 及其他子域名记录，不添加通配符，不更改阿里云 NS。待证书生效后访问 https://fallight.top 验证。仓库配置不声明域名或路由。
+
+仅使用免费计划，遇到升级提示停止操作。不要提交令牌、私钥或本地环境文件。VITE_ 前缀变量会进入公开的前端资源，不能存放秘密。将来需要保密的逻辑应放在服务端。
+
+参考 [Static Assets](https://developers.cloudflare.com/workers/static-assets/get-started/) 和 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)。

@@ -1,0 +1,26 @@
+import { test, expect } from "@playwright/test";
+for (const width of [360, 768, 1440]) {
+  test("homepage " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    await page.getByRole("button", { name: "切换浅色模式" }).click();
+    await page.reload();
+    await expect(
+      page.getByRole("button", { name: "切换深色模式" }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await page.screenshot({
+      path: "test-results/" + width + ".png",
+      fullPage: true,
+    });
+    for (const name of ["工具箱", "知识库", "实验室", "软件发布中心"]) {
+      await page.locator("nav").getByText(name).click();
+      await expect(page.locator("h1")).toHaveText(name);
+      await page.getByText("返回首页").click();
+      await expect(page.locator("h1")).toHaveText("Fallight.");
+    }
+  });
+}

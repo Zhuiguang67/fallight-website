@@ -1,0 +1,27 @@
+{
+  "name": "fallight-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "check:worker": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "lucide-react": "latest"
+  },
+  "devDependencies": {
+    "vite": "latest",
+    "@vitejs/plugin-react": "latest",
+    "typescript": "latest",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "wrangler": "^4",
+    "@playwright/test": "latest",
+    "prettier": "latest"
+  }
+}
