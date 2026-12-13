@@ -12,6 +12,7 @@ import {
 import { Landscape } from "./Landscape";
 import { Releases } from "./Releases";
 import { Tools } from "./Tools";
+import { Lab } from "./Lab";
 import { usePageTransition } from "./usePageTransition";
 import "./style.css";
 function NoodleIcon() {
@@ -20,7 +21,7 @@ function NoodleIcon() {
 const sections = [
   ["tools", "工具箱", "ChatMarks · DSH 配图", Toolbox, "#d97732"],
   ["notes", "知识库", "学习笔记与技术经验", BookOpen, "#498a76"],
-  ["lab", "实验室", "创意原型与交互实验", FlaskConical, "#8766bc"],
+  ["lab", "实验室", "串联 RLC 电路模拟器", FlaskConical, "#8766bc"],
   [
     "releases",
     "软件发布中心",
@@ -38,13 +39,16 @@ function App() {
   const current = sections.find(([id]) => hash === "#" + id);
   const releases = current?.[0] === "releases";
   const tools = current?.[0] === "tools";
+  const lab = current?.[0] === "lab";
   useEffect(() => {
     document.title = releases
       ? "吃了吗 · 软件发布中心 | Fallight"
       : tools
         ? "工具箱 · Fallight"
-        : "Fallight · 坠光的个人主页";
-  }, [releases, tools]);
+        : lab
+          ? "RLC 模拟器 · 实验室 | Fallight"
+          : "Fallight · 坠光的个人主页";
+  }, [releases, tools, lab]);
   useEffect(() => {
     function change() {
       setSystem(media.matches);
@@ -89,6 +93,8 @@ function App() {
             <>
               {tools ? (
                 <Tools />
+              ) : lab ? (
+                <Lab dark={dark} />
               ) : (
                 <section>
                   <Landscape dark={dark} />

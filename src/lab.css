@@ -1,0 +1,264 @@
+.rlc {
+  --blue: #2266b8;
+  --green: #08805f;
+  --orange: #ae550d;
+  --purple: #7953c3;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="dark"] .rlc {
+  --blue: #75b9ff;
+  --green: #66d3a5;
+  --orange: #ffb659;
+  --purple: #b49bff;
+}
+.rlc .under {
+  color: var(--blue);
+}
+.rlc .crit {
+  color: var(--green);
+}
+.rlc .over {
+  color: var(--orange);
+}
+.rlc .inductor {
+  color: var(--purple);
+}
+.lab-heading,
+.rlc h3,
+.rlc label,
+.rlc .options,
+.rlc .legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.lab-heading {
+  justify-content: start;
+  gap: 18px;
+  margin: 22px 0 28px;
+}
+.rlc .lab-heading h1,
+.rlc h2,
+.rlc dl,
+.rlc dd {
+  margin: 0;
+}
+.rlc h2 {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 500;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: 290px repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  grid-template-areas: "controls wave wave" "metrics pole energy";
+}
+.rlc article {
+  min-width: 0;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.rlc h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+  min-height: 30px;
+}
+.rlc h3 span {
+  font-size: 13px;
+}
+.rlc button {
+  width: auto;
+  border-radius: 9px;
+  height: 38px;
+  font: inherit;
+  font-size: 13px;
+  padding: 0 6px;
+}
+.rlc h3 button {
+  border: 0;
+  color: var(--sub);
+  height: 30px;
+}
+.rlc button:hover {
+  transform: none;
+  background: var(--bg);
+}
+.controls {
+  grid-area: controls;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.rlc .presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.presets [aria-pressed="true"] {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-weight: 700;
+}
+.rlc .range {
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 2px;
+  margin: 8px 0;
+}
+.rlc output {
+  color: var(--purple);
+  font-weight: bold;
+}
+.rlc input {
+  accent-color: var(--purple);
+  margin: 0;
+  cursor: pointer;
+}
+.rlc input[type="range"] {
+  width: 100%;
+  height: 25px;
+}
+.rlc .options {
+  font-size: 13px;
+  min-height: 26px;
+}
+.rlc .options label {
+  cursor: pointer;
+}
+.rlc .options label:has(:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+.rlc input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+.rlc canvas {
+  display: block;
+  position: static;
+  width: 100%;
+  height: 225px;
+  object-fit: fill;
+}
+.rlc .wave {
+  grid-area: wave;
+  display: flex;
+  flex-direction: column;
+}
+.rlc .wave canvas {
+  height: 260px;
+  flex: 1 0 260px;
+}
+.rlc p,
+.rlc .legend {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sub);
+  max-width: none;
+  margin: 8px 0 0;
+}
+.rlc .wave p {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.rlc .legend {
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+.rlc .legend span:before {
+  content: "";
+  background: currentColor;
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  margin: 0 5px 3px 0;
+}
+.rlc .pole {
+  grid-area: pole;
+  text-align: center;
+}
+.rlc .energy {
+  grid-area: energy;
+}
+.rlc .metrics {
+  grid-area: metrics;
+}
+.rlc dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.rlc dl div {
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.rlc dt,
+.rlc small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sub);
+}
+.rlc dd {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+.rlc .metrics p {
+  margin-top: 16px;
+  text-align: center;
+}
+@media (max-width: 1040px) {
+  .lab-grid {
+    grid-template-columns: minmax(270px, 2fr) minmax(0, 3fr);
+    grid-template-areas: "controls wave" "metrics pole" "energy energy";
+  }
+  .rlc article {
+    padding: 14px;
+  }
+}
+@media (max-width: 790px) {
+  .lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "wave wave" "controls metrics" "pole energy";
+    gap: 12px;
+  }
+  .rlc .wave canvas {
+    height: 220px;
+    flex-basis: 220px;
+  }
+}
+@media (max-width: 650px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "wave" "controls" "metrics" "pole" "energy";
+  }
+  .lab-heading {
+    margin: 16px 0 18px;
+    gap: 12px;
+  }
+  .rlc h2 {
+    padding-left: 12px;
+  }
+  .rlc h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  .rlc h3 span {
+    font-size: 11px;
+  }
+  .rlc .wave canvas {
+    height: 186px;
+    flex-basis: 186px;
+  }
+  .rlc .legend {
+    font-size: 12px;
+    column-gap: 10px;
+  }
+}
