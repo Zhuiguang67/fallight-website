@@ -9,6 +9,7 @@
   X-Content-Type-Options: nosniff
 
 /chilema/*
+  Cache-Control: no-cache, no-transform
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
