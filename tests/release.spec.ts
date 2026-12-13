@@ -24,7 +24,7 @@ for (const width of [360, 768, 1440]) {
     const pending = page.waitForEvent("download");
     await page.getByRole("link", { name: "下载安卓 APK" }).click();
     const download = await pending;
-    expect(download.suggestedFilename()).toBe("chilema-4.7.apk");
+    expect(download.suggestedFilename()).toBe("chilema-4.8.apk");
     const bytes = await readFile(await download.path());
     expect(bytes.byteLength).toBe(206576);
     await expect(page.locator("details")).toContainText(

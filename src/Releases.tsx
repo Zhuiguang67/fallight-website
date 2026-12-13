@@ -19,12 +19,12 @@ export function Releases() {
           <img width="84" height="84" alt="" src="/downloads/chilema.png" />
           <div>
             <h2>
-              吃了吗 <span>v4.7</span>
+              吃了吗 <span>v4.8</span>
             </h2>
-            <p>安装后显示为「吃什么」</p>
+            <p>AI 私人营养师 · 安卓版</p>
           </div>
           <div className="download">
-            <a href="/downloads/chilema-4.7.apk" download="chilema-4.7.apk">
+            <a href="/downloads/chilema-4.8.apk" download="chilema-4.8.apk">
               <Download size={19} />
               下载安卓 APK
             </a>
@@ -47,7 +47,7 @@ export function Releases() {
         </ul>
         <h3>使用前请留意</h3>
         <p className="upgrade">
-          v4.7 更新了图标和界面配色。因签名变更，旧版无法直接升级。请先备份需要的资料和对话，确认备份可用后再卸载旧版。卸载会清除本地数据。
+          v4.8 统一了应用名称。本站 v4.7 用户可直接升级。v4.6 及更早版本签名不同，请先备份资料和对话，确认备份可用后再卸载旧版。卸载会清除本地数据。
         </p>
         <p>
           首次使用请在应用设置中填入自己的模型服务 API
@@ -62,7 +62,7 @@ export function Releases() {
           <p>文件大小 206,576 字节</p>
           <p>SHA-256</p>
           <code>
-            f992eb7a79fced4cc48bb0084270a1fc4684e3d7df74c1cd8f4ceeaa35135311
+            03c12151249b9caadc8546f507df6a8322311ca6d6417b63047add7376e92d7d
           </code>
         </details>
       </article>
