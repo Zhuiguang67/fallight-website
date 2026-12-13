@@ -24,11 +24,21 @@ for (const width of [360, 768, 1440]) {
     const pending = page.waitForEvent("download");
     await page.getByRole("link", { name: "下载安卓 APK" }).click();
     const download = await pending;
-    expect(download.suggestedFilename()).toBe("chilema-4.8.apk");
+    expect(download.suggestedFilename()).toBe("chilema-5.0.apk");
     const bytes = await readFile(await download.path());
-    expect(bytes.byteLength).toBe(206576);
+    expect(bytes.byteLength).toBe(210807);
     await expect(page.locator("details")).toContainText(
       createHash("sha256").update(bytes).digest("hex"),
     );
+    await page.route("https://**", (route) => route.abort());
+    await page.getByRole("link", { name: "打开网页版" }).click();
+    await expect(page).toHaveURL(/\/chilema\/$/);
+    await expect(page).toHaveTitle("吃了吗");
+    await page.locator("#guide-later").click();
+    await page.locator("#messages-text .meal-row button").nth(2).click();
+    await expect(page.locator("#messages-text")).toContainText("本地菜谱");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
   });
 }

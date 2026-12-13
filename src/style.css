@@ -387,6 +387,9 @@ summary:hover {
   line-height: 1.8;
 }
 .download {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
   margin-left: auto;
   text-align: center;
 }
@@ -397,8 +400,13 @@ summary:hover {
   gap: 10px;
   border-radius: 12px;
   font-weight: bold;
-  padding: 15px 28px;
+  padding: 15px 16px;
   font-size: 16px;
+}
+.download a.apk {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
 }
 [data-theme="dark"] .download a {
   background: #ffb36f;
@@ -408,8 +416,7 @@ summary:hover {
   filter: brightness(1.14);
 }
 .download small {
-  display: block;
-  margin-top: 9px;
+  grid-column: 2;
   font-size: 13px;
 }
 .features {
@@ -466,7 +473,7 @@ summary:hover {
   user-select: all;
   color: var(--ink);
 }
-@media (max-width: 700px) {
+@media (max-width: 780px) {
   .releases {
     margin-top: 8px;
   }
@@ -491,6 +498,14 @@ summary:hover {
   .download {
     width: 100%;
     margin-top: 10px;
+  }
+  .download a {
+    padding: 13px 5px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .download small {
+    grid-column: 1 / -1;
   }
   .features {
     grid-template-columns: 1fr;

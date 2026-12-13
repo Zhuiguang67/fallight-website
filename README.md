@@ -19,7 +19,11 @@ npm run dev
 
 更新 ChatMarks 时只打包分享说明、脚本和模拟测试，重新核对 SETUP.md 中的脚本哈希。运行后的 JSONL 文件包含私人会话记录，不可发布。DSH 只打包 illustrate-answer 技能、脚本、模板和安装说明，避免包含个人 DSH 配置。更新下载包后同步维护 tests/tools.spec.ts 的 SHA-256 并重新测试。
 
-## 安卓软件发布
+## 吃了吗 · 安卓和网页版
+
+[在线使用](https://fallight.top/chilema/) 的入口为 public/chilema/index.html。此文件来自 5.0 的独立网页发布包，保留原字节和换行。更新时只使用已检查、不含内置密钥的 HTML，避免将旧演示版、源码归档或签名文件放进 public。
+
+自动模式由独立的 chilema-meals-v5 Worker 提供。其允许列表包含 https://fallight.top。若网站域名变化，需同步检查该服务的来源配置。本站推送只更新静态资源。网页历史保存在浏览器中，免费额度用尽时应用会回退到本地菜谱。
 
 [软件发布中心](https://fallight.top/#releases) 提供「吃了吗」安卓 APK。更新时将检查过的签名 APK 放在 public/downloads，使用新版本号命名。同步更新 public/_headers 的下载响应头、src/main.tsx 的首页入口以及 src/Releases.tsx 的版本、文件大小和 SHA-256。运行下方测试核对下载内容。请勿提交包含密钥的演示网页、环境文件或签名私钥。
 
