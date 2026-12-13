@@ -18,6 +18,22 @@
 * {
   box-sizing: border-box;
 }
+@media (prefers-reduced-motion: no-preference) {
+  #root:not(:empty) {
+    animation: first-visit 420ms ease-out;
+  }
+}
+@keyframes first-visit {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.page {
+  display: flow-root;
+}
 body {
   margin: auto;
   width: min(1120px, 90%);

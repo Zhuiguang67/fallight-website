@@ -13,6 +13,7 @@ for (const width of [360, 768, 1440]) {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
     await page.screenshot({
+      animations: "disabled",
       path: "test-results/" + width + ".png",
       fullPage: true,
     });

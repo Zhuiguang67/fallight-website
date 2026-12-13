@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Sun,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Landscape } from "./Landscape";
 import { Releases } from "./Releases";
+import { usePageTransition } from "./usePageTransition";
 import "./style.css";
 function NoodleIcon() {
   return <img width="46" height="46" src="/downloads/chilema.png" alt="" />;
@@ -25,7 +26,7 @@ const media = matchMedia("(prefers-color-scheme: dark)");
 function App() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme);
   const [system, setSystem] = useState(media.matches);
-  const [hash, setHash] = useState(location.hash);
+  const { hash, pageRef } = usePageTransition();
   const dark = theme ? theme === "dark" : system;
   const current = sections.find(([id]) => hash === "#" + id);
   const releases = current?.[0] === "releases";
@@ -38,18 +39,12 @@ function App() {
     function change() {
       setSystem(media.matches);
     }
-    function navigate() {
-      setHash(location.hash);
-      window.scrollTo(0, 0);
-    }
     media.addEventListener("change", change);
-    window.addEventListener("hashchange", navigate);
     return () => {
       media.removeEventListener("change", change);
-      window.removeEventListener("hashchange", navigate);
     };
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
   function toggle() {
@@ -76,57 +71,59 @@ function App() {
           {dark ? <Sun /> : <Moon />}
         </button>
       </header>
-      <main>
-        {releases ? (
-          <Releases />
-        ) : (
-          <>
-            <section>
-              <Landscape dark={dark} />
-              <div className="intro">
-                {current ? (
-                  <>
-                    <a href="#">
-                      <ArrowLeft size={18} />
-                      返回首页
-                    </a>
-                    <h1 className="small">{current[1]}</h1>
-                    <p>{current[2]} · 正在筹备中</p>
-                  </>
-                ) : (
-                  <>
-                    <strong>你好，我是追光</strong>
-                    <h1>
-                      Fallight<span>.</span>
-                    </h1>
-                    <p>在这里，记录学习的足迹，分享自己做的小工具。</p>
-                  </>
-                )}
-              </div>
-            </section>
-            <h2>探索空间</h2>
-            <nav>
-              {sections.map(([id, title, description, Icon, color]) => (
-                <a
-                  key={id}
-                  href={"#" + id}
-                  aria-current={current?.[0] === id ? "page" : undefined}
-                >
-                  <i style={{ color }}>
-                    <Icon />
-                  </i>
-                  <ArrowUpRight className="arrow" size={19} />
-                  <b>{title}</b>
-                  <small>{description}</small>
-                </a>
-              ))}
-            </nav>
-          </>
-        )}
-      </main>
-      <footer>
-        © {new Date().getFullYear()} Fallight <span>fallight.top</span>
-      </footer>
+      <div ref={pageRef} className="page">
+        <main>
+          {releases ? (
+            <Releases />
+          ) : (
+            <>
+              <section>
+                <Landscape dark={dark} />
+                <div className="intro">
+                  {current ? (
+                    <>
+                      <a href="#">
+                        <ArrowLeft size={18} />
+                        返回首页
+                      </a>
+                      <h1 className="small">{current[1]}</h1>
+                      <p>{current[2]} · 正在筹备中</p>
+                    </>
+                  ) : (
+                    <>
+                      <strong>你好，我是追光</strong>
+                      <h1>
+                        Fallight<span>.</span>
+                      </h1>
+                      <p>在这里，记录学习的足迹，分享自己做的小工具。</p>
+                    </>
+                  )}
+                </div>
+              </section>
+              <h2>探索空间</h2>
+              <nav>
+                {sections.map(([id, title, description, Icon, color]) => (
+                  <a
+                    key={id}
+                    href={"#" + id}
+                    aria-current={current?.[0] === id ? "page" : undefined}
+                  >
+                    <i style={{ color }}>
+                      <Icon />
+                    </i>
+                    <ArrowUpRight className="arrow" size={19} />
+                    <b>{title}</b>
+                    <small>{description}</small>
+                  </a>
+                ))}
+              </nav>
+            </>
+          )}
+        </main>
+        <footer>
+          © {new Date().getFullYear()} Fallight <span>fallight.top</span>
+        </footer>
+      </div>
     </>
   );
 }

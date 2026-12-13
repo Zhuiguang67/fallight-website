@@ -13,6 +13,7 @@ for (const width of [360, 768, 1440]) {
     await expect(page.getByRole("heading", { name: /吃了吗/ })).toBeVisible();
     await expect(page.getByText("正在筹备中", { exact: false })).toHaveCount(0);
     await page.screenshot({
+      animations: "disabled",
       path: "test-results/release-" + width + ".png",
       fullPage: true,
     });
