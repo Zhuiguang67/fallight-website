@@ -19,7 +19,7 @@ const sections = [
   ["tools", "工具箱", "日常开发与效率小工具", Toolbox, "#d97732"],
   ["notes", "知识库", "学习笔记与技术经验", BookOpen, "#498a76"],
   ["lab", "实验室", "创意原型与交互实验", FlaskConical, "#8766bc"],
-  ["releases", "软件发布中心", "吃了吗 · 安卓版 v4.6", NoodleIcon, "#225342"],
+  ["releases", "软件发布中心", "吃了吗 · 安卓版 v4.7", NoodleIcon, "#ffad59"],
 ] as const;
 const media = matchMedia("(prefers-color-scheme: dark)");
 function App() {

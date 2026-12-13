@@ -8,6 +8,9 @@ dist/
 *.key
 *.pfx
 *.p12
+*.jks
+*.keystore
+*.dpapi
 *.log
 .npmrc
 secrets/
