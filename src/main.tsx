@@ -33,7 +33,7 @@ function App() {
   useEffect(() => {
     document.title = releases
       ? "吃了吗 · 软件发布中心 | Fallight"
-      : "Fallight · 追光的个人主页";
+      : "Fallight · 坠光的个人主页";
   }, [releases]);
   useEffect(() => {
     function change() {
@@ -91,7 +91,7 @@ function App() {
                     </>
                   ) : (
                     <>
-                      <strong>你好，我是追光</strong>
+                      <strong>你好，我是坠光</strong>
                       <h1>
                         Fallight<span>.</span>
                       </h1>

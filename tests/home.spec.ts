@@ -4,6 +4,8 @@ for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/");
+    await expect(page).toHaveTitle("Fallight · 坠光的个人主页");
+    await expect(page.getByText("你好，我是坠光")).toBeVisible();
     await page.getByRole("button", { name: "切换浅色模式" }).click();
     await page.reload();
     await expect(
@@ -22,6 +24,7 @@ for (const width of [360, 768, 1440]) {
       await expect(page.locator("h1")).toHaveText(name);
       await page.getByText("返回首页").click();
       await expect(page.locator("h1")).toHaveText("Fallight.");
+      await expect(page).toHaveTitle("Fallight · 坠光的个人主页");
     }
   });
 }
