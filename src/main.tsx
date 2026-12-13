@@ -7,16 +7,19 @@ import {
   ArrowLeft,
   BookOpen,
   FlaskConical,
-  Package,
   Toolbox,
 } from "lucide-react";
 import { Landscape } from "./Landscape";
+import { Releases } from "./Releases";
 import "./style.css";
+function NoodleIcon() {
+  return <img width="46" height="46" src="/downloads/chilema.png" alt="" />;
+}
 const sections = [
   ["tools", "工具箱", "日常开发与效率小工具", Toolbox, "#d97732"],
   ["notes", "知识库", "学习笔记与技术经验", BookOpen, "#498a76"],
   ["lab", "实验室", "创意原型与交互实验", FlaskConical, "#8766bc"],
-  ["releases", "软件发布中心", "软件下载与版本记录", Package, "#4a81be"],
+  ["releases", "软件发布中心", "吃了吗 · 安卓版 v4.6", NoodleIcon, "#225342"],
 ] as const;
 const media = matchMedia("(prefers-color-scheme: dark)");
 function App() {
@@ -25,6 +28,12 @@ function App() {
   const [hash, setHash] = useState(location.hash);
   const dark = theme ? theme === "dark" : system;
   const current = sections.find(([id]) => hash === "#" + id);
+  const releases = current?.[0] === "releases";
+  useEffect(() => {
+    document.title = releases
+      ? "吃了吗 · 软件发布中心 | Fallight"
+      : "Fallight · 追光的个人主页";
+  }, [releases]);
   useEffect(() => {
     function change() {
       setSystem(media.matches);
@@ -68,46 +77,52 @@ function App() {
         </button>
       </header>
       <main>
-        <section>
-          <Landscape dark={dark} />
-          <div className="intro">
-            {current ? (
-              <>
-                <a href="#">
-                  <ArrowLeft size={18} />
-                  返回首页
+        {releases ? (
+          <Releases />
+        ) : (
+          <>
+            <section>
+              <Landscape dark={dark} />
+              <div className="intro">
+                {current ? (
+                  <>
+                    <a href="#">
+                      <ArrowLeft size={18} />
+                      返回首页
+                    </a>
+                    <h1 className="small">{current[1]}</h1>
+                    <p>{current[2]} · 正在筹备中</p>
+                  </>
+                ) : (
+                  <>
+                    <strong>你好，我是追光</strong>
+                    <h1>
+                      Fallight<span>.</span>
+                    </h1>
+                    <p>在这里，记录学习的足迹，分享自己做的小工具。</p>
+                  </>
+                )}
+              </div>
+            </section>
+            <h2>探索空间</h2>
+            <nav>
+              {sections.map(([id, title, description, Icon, color]) => (
+                <a
+                  key={id}
+                  href={"#" + id}
+                  aria-current={current?.[0] === id ? "page" : undefined}
+                >
+                  <i style={{ color }}>
+                    <Icon />
+                  </i>
+                  <ArrowUpRight className="arrow" size={19} />
+                  <b>{title}</b>
+                  <small>{description}</small>
                 </a>
-                <h1 className="small">{current[1]}</h1>
-                <p>{current[2]} · 正在筹备中</p>
-              </>
-            ) : (
-              <>
-                <strong>你好，我是追光</strong>
-                <h1>
-                  Fallight<span>.</span>
-                </h1>
-                <p>在这里，记录学习的足迹，分享自己做的小工具。</p>
-              </>
-            )}
-          </div>
-        </section>
-        <h2>探索空间</h2>
-        <nav>
-          {sections.map(([id, title, description, Icon, color]) => (
-            <a
-              key={id}
-              href={"#" + id}
-              aria-current={current?.[0] === id ? "page" : undefined}
-            >
-              <i style={{ color }}>
-                <Icon />
-              </i>
-              <ArrowUpRight className="arrow" size={19} />
-              <b>{title}</b>
-              <small>{description}</small>
-            </a>
-          ))}
-        </nav>
+              ))}
+            </nav>
+          </>
+        )}
       </main>
       <footer>
         © {new Date().getFullYear()} Fallight <span>fallight.top</span>

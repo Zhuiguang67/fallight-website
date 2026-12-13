@@ -230,3 +230,165 @@ footer {
     margin-top: 32px;
   }
 }
+nav i img,
+.app-info img {
+  border-radius: 24%;
+}
+.releases {
+  max-width: 950px;
+  margin: 14px auto 0;
+}
+.back {
+  color: var(--sub);
+  width: fit-content;
+}
+.back:hover,
+summary:hover {
+  color: var(--ink);
+}
+.releases h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: 0;
+  margin: 22px 0 32px;
+}
+.release {
+  border-radius: 24px;
+  background: var(--panel);
+  padding: clamp(20px, 4vw, 44px);
+  border: 1px solid var(--line);
+}
+.app-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.app-info h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 28px;
+  margin: 0 0 5px;
+}
+.app-info h2 span {
+  font-size: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--sub);
+  padding: 4px 10px;
+}
+.release p,
+.release details {
+  color: var(--sub);
+  max-width: none;
+  line-height: 1.8;
+}
+.download {
+  margin-left: auto;
+  text-align: center;
+}
+.download a {
+  background: #225342;
+  color: white;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  padding: 15px 28px;
+  font-size: 16px;
+}
+[data-theme="dark"] .download a {
+  background: #95dfbd;
+  color: #102e24;
+}
+.download a:hover {
+  filter: brightness(1.14);
+}
+.download small {
+  display: block;
+  margin-top: 9px;
+  font-size: 13px;
+}
+.features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  padding: 28px 0;
+  border-block: 1px solid var(--line);
+  margin: 32px 0;
+}
+.features li {
+  font-weight: bold;
+  font-size: 17px;
+}
+.features svg {
+  vertical-align: -5px;
+  margin-right: 10px;
+  color: #528674;
+}
+[data-theme="dark"] .features svg {
+  color: #95dfbd;
+}
+.features p {
+  font-weight: normal;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.release h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.release details {
+  font-size: 14px;
+  margin-top: 22px;
+}
+.release summary {
+  width: fit-content;
+  font-weight: bold;
+  cursor: pointer;
+}
+.release details[open] summary {
+  margin-bottom: 10px;
+}
+.release code {
+  overflow-wrap: anywhere;
+  user-select: all;
+  color: var(--ink);
+}
+@media (max-width: 700px) {
+  .releases {
+    margin-top: 8px;
+  }
+  .releases h1 {
+    margin: 18px 0 24px;
+  }
+  .app-info {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .app-info img {
+    width: 60px;
+    height: 60px;
+  }
+  .app-info h2 {
+    font-size: 22px;
+    gap: 8px;
+  }
+  .app-info p {
+    font-size: 13px;
+  }
+  .download {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .features {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 22px 0;
+    padding: 22px 0;
+  }
+  .features p {
+    margin: 3px 0 0 34px;
+  }
+}

@@ -1,0 +1,33 @@
+import { test, expect } from "@playwright/test";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+
+for (const width of [360, 768, 1440]) {
+  test("APK download " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: width === 768 ? "dark" : "light" });
+    await page.goto("/");
+    await page.getByText("吃了吗", { exact: false }).click();
+    await expect(page).toHaveURL(/#releases$/);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: /吃了吗/ })).toBeVisible();
+    await expect(page.getByText("正在筹备中", { exact: false })).toHaveCount(0);
+    await page.screenshot({
+      path: "test-results/release-" + width + ".png",
+      fullPage: true,
+    });
+    await page.locator("summary").click();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    const pending = page.waitForEvent("download");
+    await page.getByRole("link", { name: "下载安卓 APK" }).click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toBe("chilema-4.6.apk");
+    const bytes = await readFile(await download.path());
+    expect(bytes.byteLength).toBe(124656);
+    await expect(page.locator("details")).toContainText(
+      createHash("sha256").update(bytes).digest("hex"),
+    );
+  });
+}

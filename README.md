@@ -11,7 +11,11 @@ npm ci
 npm run dev
 ```
 
-打开 Vite 输出的地址。首页首次跟随系统配色，手动选择后偏好保存在当前浏览器。修改 src/main.tsx 中的 sections 和对应内容即可扩展模块。工具箱、知识库、实验室和软件发布中心目前是占位页，分别使用 #tools、#notes、#lab 和 #releases。链接可收藏，刷新时无需服务器重写。山景绘制逻辑在 src/Landscape.tsx，响应式布局和主题颜色在 src/style.css。
+打开 Vite 输出的地址。首页首次跟随系统配色，手动选择后偏好保存在当前浏览器。工具箱、知识库和实验室仍是占位页。山景绘制逻辑在 src/Landscape.tsx，响应式布局和主题颜色在 src/style.css。
+
+## 安卓软件发布
+
+[软件发布中心](https://fallight.top/#releases) 提供「吃了吗」安卓 APK，安装后名称为「吃什么」。更新时将检查过的签名 APK 放在 public/downloads，使用新版本号命名。同步更新 public/_headers 的下载响应头、src/main.tsx 的首页入口以及 src/Releases.tsx 的版本、文件大小和 SHA-256。运行下方测试核对下载内容。请勿提交包含密钥的演示网页、环境文件或签名私钥。
 
 ## 发布前检查
 
