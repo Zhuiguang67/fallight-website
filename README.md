@@ -11,7 +11,13 @@ npm ci
 npm run dev
 ```
 
-打开 Vite 输出的地址。首页首次跟随系统配色，手动选择后偏好保存在当前浏览器。工具箱、知识库和实验室仍是占位页。山景绘制逻辑在 src/Landscape.tsx，响应式布局和主题颜色在 src/style.css。
+打开 Vite 输出的地址。首页首次跟随系统配色，手动选择后偏好保存在当前浏览器。知识库和实验室仍是占位页。山景绘制逻辑在 src/Landscape.tsx，响应式布局和主题颜色在 src/style.css。
+
+## 工具箱
+
+[工具箱](https://fallight.top/#tools) 提供 ChatMarks 和 DSH 回答配图。卡片与使用说明在 src/Tools.tsx。下载包位于 public/downloads，下载响应头在 public/_headers。
+
+更新 ChatMarks 时只打包分享说明、脚本和模拟测试，重新核对 SETUP.md 中的脚本哈希。运行后的 JSONL 文件包含私人会话记录，不可发布。DSH 只打包 illustrate-answer 技能、脚本、模板和安装说明，避免包含个人 DSH 配置。更新下载包后同步维护 tests/tools.spec.ts 的 SHA-256 并重新测试。
 
 ## 安卓软件发布
 

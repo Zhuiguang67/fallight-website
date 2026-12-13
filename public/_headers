@@ -1,3 +1,13 @@
+/downloads/chatmarks.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="chatmarks.zip"
+  X-Content-Type-Options: nosniff
+
+/downloads/illustrate-answer.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="illustrate-answer.zip"
+  X-Content-Type-Options: nosniff
+
 /downloads/chilema-4.7.apk
   Content-Type: application/vnd.android.package-archive
   Content-Disposition: attachment; filename="chilema-4.7.apk"
