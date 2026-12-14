@@ -28,6 +28,7 @@ type Wallpaper = (typeof wallpapers)[number];
 
 function Artwork({ item }: { item: Wallpaper }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [opened, setOpened] = useState(false);
   const title = "Warfarin · " + item.name;
   const download = (
     <a
@@ -44,7 +45,10 @@ function Artwork({ item }: { item: Wallpaper }) {
       <button
         className="art-preview"
         aria-label={"预览" + title}
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => {
+          setOpened(true);
+          dialog.current?.showModal();
+        }}
       >
         <img
           src={item.preview}
@@ -79,8 +83,11 @@ function Artwork({ item }: { item: Wallpaper }) {
           </button>
         </div>
         <img
-          src={item.original}
-          loading="lazy"
+          src={opened ? item.original : item.preview}
+          style={{
+            background:
+              'url("' + item.preview + '") center / contain no-repeat',
+          }}
           width={item.width}
           height={item.height}
           alt={title + "壁纸原图"}

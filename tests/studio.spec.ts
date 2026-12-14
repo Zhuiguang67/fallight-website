@@ -1,14 +1,11 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
 
-const published = (
-  [
-    ["横屏", "Warfarin-Landscape-SR.png", 2560, 1440],
-    ["竖屏", "Warfarin-Mobile-SR.png", 1440, 3168],
-  ] as const
-).filter(([, file]) => existsSync("src/art/" + file));
+const published = [
+  ["横屏", "Warfarin-Landscape-SR.png", 2560, 1440],
+  ["竖屏", "Warfarin-Mobile-SR.png", 1440, 3168],
+] as const;
 
 for (const width of [360, 768, 1440]) {
   test("studio " + width, async ({ page }) => {
@@ -27,8 +24,16 @@ for (const width of [360, 768, 1440]) {
     await page.getByRole("button", { name: "视觉作品" }).click();
     const thumbs = page.locator(".art-preview img");
     await expect(thumbs).toHaveCount(published.length);
-    if (!published.length)
-      await expect(page.locator(".studio-empty")).toContainText("视觉作品");
+    expect(
+      await page.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .some(
+            (entry) =>
+              entry.name.includes("Warfarin") && entry.name.endsWith(".png"),
+          ),
+      ),
+    ).toBe(false);
     await expect
       .poll(() =>
         thumbs.evaluateAll((images) =>
