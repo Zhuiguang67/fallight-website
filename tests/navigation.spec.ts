@@ -50,12 +50,12 @@ test("initial fade, section-to-section navigation and browser history", async ({
       ),
     ).toBe(true);
   }
-  await page.getByText("知识库", { exact: true }).click();
-  await settled(page, "知识库");
+  await page.getByText("创作空间", { exact: true }).click();
+  await settled(page, "创作空间");
   await page.getByText("软件发布中心", { exact: true }).click();
   await settled(page, "软件发布中心");
   await page.goBack();
-  await settled(page, "知识库");
+  await settled(page, "创作空间");
   await page.goForward();
   await settled(page, "软件发布中心");
   await page.locator(".brand").click();

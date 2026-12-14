@@ -4,7 +4,6 @@ import {
   Sun,
   Moon,
   ArrowUpRight,
-  ArrowLeft,
   BookOpen,
   FlaskConical,
   Toolbox,
@@ -12,6 +11,7 @@ import {
 import { Landscape } from "./Landscape";
 import { Releases } from "./Releases";
 import { Tools } from "./Tools";
+import { Studio } from "./Studio";
 import { Lab } from "./Lab";
 import { usePageTransition } from "./usePageTransition";
 import "./style.css";
@@ -19,16 +19,10 @@ function NoodleIcon() {
   return <img width="46" height="46" src="/downloads/chilema.png" alt="" />;
 }
 const sections = [
-  ["tools", "工具箱", "ChatMarks · DSH 配图", Toolbox, "#d97732"],
-  ["notes", "知识库", "学习笔记与技术经验", BookOpen, "#498a76"],
-  ["lab", "实验室", "串联 RLC 电路模拟器", FlaskConical, "#8766bc"],
-  [
-    "releases",
-    "软件发布中心",
-    "吃了吗 · v5.0 安卓与网页",
-    NoodleIcon,
-    "#ffad59",
-  ],
+  ["tools", "工具箱", "实用工具与效率插件", Toolbox, "#d97732"],
+  ["notes", "创作空间", "知识笔记与创意作品", BookOpen, "#498a76"],
+  ["lab", "实验室", "交互模拟与技术探索", FlaskConical, "#8766bc"],
+  ["releases", "软件发布中心", "应用发布与版本更新", NoodleIcon, "#ffad59"],
 ] as const;
 const media = matchMedia("(prefers-color-scheme: dark)");
 function App() {
@@ -37,18 +31,16 @@ function App() {
   const { hash, pageRef } = usePageTransition();
   const dark = theme ? theme === "dark" : system;
   const current = sections.find(([id]) => hash === "#" + id);
-  const releases = current?.[0] === "releases";
-  const tools = current?.[0] === "tools";
-  const lab = current?.[0] === "lab";
+  const route = current?.[0];
   useEffect(() => {
-    document.title = releases
-      ? "吃了吗 · 软件发布中心 | Fallight"
-      : tools
-        ? "工具箱 · Fallight"
-        : lab
-          ? "RLC 模拟器 · 实验室 | Fallight"
-          : "Fallight · 坠光的个人主页";
-  }, [releases, tools, lab]);
+    const titles = {
+      tools: "工具箱 · Fallight",
+      lab: "RLC 模拟器 · 实验室 | Fallight",
+      notes: "创作空间 · Fallight",
+      releases: "吃了吗 · 软件发布中心 | Fallight",
+    };
+    document.title = route ? titles[route] : "Fallight · 坠光的个人主页";
+  }, [route]);
   useEffect(() => {
     function change() {
       setSystem(media.matches);
@@ -87,36 +79,25 @@ function App() {
       </header>
       <div ref={pageRef} className="page">
         <main>
-          {releases ? (
+          {route === "releases" ? (
             <Releases />
           ) : (
             <>
-              {tools ? (
+              {route === "tools" ? (
                 <Tools />
-              ) : lab ? (
+              ) : route === "notes" ? (
+                <Studio />
+              ) : route === "lab" ? (
                 <Lab dark={dark} />
               ) : (
                 <section>
                   <Landscape dark={dark} />
                   <div className="intro">
-                    {current ? (
-                      <>
-                        <a href="#">
-                          <ArrowLeft size={18} />
-                          返回首页
-                        </a>
-                        <h1 className="small">{current[1]}</h1>
-                        <p>{current[2]} · 正在筹备中</p>
-                      </>
-                    ) : (
-                      <>
-                        <strong>你好，我是坠光</strong>
-                        <h1>
-                          Fallight<span>.</span>
-                        </h1>
-                        <p>在这里，记录学习的足迹，分享自己做的小工具。</p>
-                      </>
-                    )}
+                    <strong>你好，我是坠光</strong>
+                    <h1>
+                      Fallight<span>.</span>
+                    </h1>
+                    <p>在这里，记录学习的足迹，分享自己做的小工具。</p>
                   </div>
                 </section>
               )}

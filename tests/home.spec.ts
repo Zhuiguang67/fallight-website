@@ -19,7 +19,7 @@ for (const width of [360, 768, 1440]) {
       path: "test-results/" + width + ".png",
       fullPage: true,
     });
-    for (const name of ["工具箱", "知识库", "实验室", "软件发布中心"]) {
+    for (const name of ["工具箱", "创作空间", "实验室", "软件发布中心"]) {
       await page.locator("nav").getByText(name).click();
       await expect(page.locator("h1")).toHaveText(name);
       await page.getByText("返回首页").click();

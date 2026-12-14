@@ -7,7 +7,7 @@ for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: width === 768 ? "dark" : "light" });
     await page.goto("/");
-    await page.getByText("吃了吗", { exact: false }).click();
+    await page.getByText("软件发布中心", { exact: true }).click();
     await expect(page).toHaveURL(/#releases$/);
     await page.reload();
     await expect(page.getByRole("heading", { name: /吃了吗/ })).toBeVisible();
