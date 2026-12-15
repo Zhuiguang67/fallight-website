@@ -117,8 +117,16 @@ test("desktop arrows appear on hover and hide after leaving", async ({
       await expect(arrow).toHaveCSS("opacity", value);
   };
   await expect(arrows).toHaveCount(2);
+  await expect(arrows.first()).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+  await expect(arrows.first()).toHaveCSS("transition-duration", "0.5s");
+  await expect(arrows.first()).toHaveCSS("transition-delay", "1.5s");
   await check("0");
   await hero.hover();
+  await expect(arrows.first()).toHaveCSS("transition-delay", "0s");
+  await expect(arrows.first()).toHaveCSS("transition-duration", "0.5s");
   await check("1");
   await hero.getByRole("button", { name: "下一张" }).click();
   await page.mouse.move(10, 10);

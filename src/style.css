@@ -610,7 +610,7 @@ summary:hover {
   .carousel .slide-arrow {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 200ms ease 1.5s;
+    transition: opacity 500ms ease 1.5s;
   }
   .carousel:hover .slide-arrow,
   .carousel:has(:focus-visible) .slide-arrow {
@@ -631,6 +631,31 @@ summary:hover {
   right: 8px;
 }
 @media (min-width: 651px) {
+  .carousel .slide-arrow {
+    width: 44px;
+    height: 76px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    color: var(--ink);
+  }
+  .carousel .slide-arrow svg {
+    width: 40px;
+    height: 40px;
+    transform: scale(1.75, 2.4);
+    pointer-events: none;
+    stroke-width: 0.9;
+    filter: drop-shadow(0 0 1px var(--panel));
+  }
+  .carousel:has(.notes-slide:not([inert])) .next {
+    color: white;
+  }
+  .carousel .slide-arrow:hover {
+    color: #ed8741;
+  }
   .slide .intro {
     padding-left: max(6%, 56px);
   }
