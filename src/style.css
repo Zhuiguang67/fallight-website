@@ -30,7 +30,7 @@ html {
   mix-blend-mode: normal;
 }
 html[data-wipe="dark"]::view-transition-new(root) {
-  animation: reveal-dark 1s cubic-bezier(0.7, 0, 0.3, 1) both;
+  animation: reveal-dark 1s cubic-bezier(0.45, 0, 0.15, 1) both;
   mask-image: linear-gradient(
     to bottom,
     black calc(var(--edge) - 20%),
@@ -38,7 +38,7 @@ html[data-wipe="dark"]::view-transition-new(root) {
   );
 }
 html[data-wipe="light"]::view-transition-new(root) {
-  animation: reveal-light 1s cubic-bezier(0.7, 0, 0.3, 1) both;
+  animation: reveal-light 1s cubic-bezier(0.45, 0, 0.15, 1) both;
   mask-image: linear-gradient(
     to top,
     black calc(var(--edge) - 20%),
@@ -206,6 +206,31 @@ nav a[aria-current],
 button:hover {
   border-color: #ed985f;
   transform: translateY(-3px);
+}
+nav a {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  nav a:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px #0002;
+  }
+}
+nav a:active {
+  transform: translateY(-2px) scale(0.97);
+  box-shadow: 0 2px 5px #0002;
+  transition-duration: 90ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  nav a,
+  nav a:hover,
+  nav a:active {
+    transform: none;
+    transition: none;
+  }
 }
 i {
   border: 0;

@@ -52,3 +52,20 @@ test("theme colors and directional transition", async ({ page }) => {
   await page.locator(".next").hover();
   await expect(page.locator(".next")).toHaveCSS("color", "rgb(255, 255, 255)");
 });
+
+test("section cards lift and respond to press", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  for (const card of await page.locator("nav a").all()) {
+    await card.hover();
+    await expect(card).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -8)");
+    await page.mouse.down();
+    await expect(card).toHaveCSS(
+      "transform",
+      "matrix(0.97, 0, 0, 0.97, 0, -2)",
+    );
+    await page.mouse.move(1, 1);
+    await page.mouse.up();
+  }
+});
