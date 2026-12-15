@@ -69,3 +69,25 @@ test("section cards lift and respond to press", async ({ page }) => {
     await page.mouse.up();
   }
 });
+
+test("homepage elements reappear in order on return", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.locator("nav a").first().click();
+  await page.getByText("返回首页").click();
+  await expect(page.locator(".home-sequence")).toBeVisible();
+  const delays = await page
+    .locator(
+      ".home-sequence > .carousel, .home-sequence > h2, .home-sequence > nav a",
+    )
+    .evaluateAll((els) => els.map((el) => getComputedStyle(el).animationDelay));
+  expect(delays).toEqual(["0s", "0.1s", "0.18s", "0.25s", "0.32s", "0.39s"]);
+  await page.locator("nav a").nth(2).click();
+  await page.goBack();
+  await expect(page.locator(".home-sequence")).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".home-sequence > .carousel")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+});

@@ -82,6 +82,38 @@ html[data-wipe="light"]::view-transition-new(root) {
     opacity: 1;
   }
 }
+@keyframes home-appear {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-sequence > .carousel,
+  .home-sequence > h2,
+  .home-sequence > nav a {
+    animation: home-appear 480ms ease-out both;
+  }
+  .home-sequence > h2 {
+    animation-delay: 100ms;
+  }
+  .home-sequence > nav a:nth-child(1) {
+    animation-delay: 180ms;
+  }
+  .home-sequence > nav a:nth-child(2) {
+    animation-delay: 250ms;
+  }
+  .home-sequence > nav a:nth-child(3) {
+    animation-delay: 320ms;
+  }
+  .home-sequence > nav a:nth-child(4) {
+    animation-delay: 390ms;
+  }
+}
 .page {
   display: flow-root;
 }

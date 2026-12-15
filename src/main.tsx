@@ -104,7 +104,7 @@ function App() {
         </button>
       </header>
       <div ref={pageRef} className="page">
-        <main>
+        <main className={!route && !detail ? "home-sequence" : undefined}>
           {detail ? (
             <detail.Page dark={dark} />
           ) : (
