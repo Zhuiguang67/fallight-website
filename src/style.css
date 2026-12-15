@@ -586,6 +586,31 @@ summary:hover {
 .slide p {
   max-width: 46%;
 }
+.slide-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  translate: 0 -50%;
+  background: color-mix(in srgb, var(--panel) 76%, transparent);
+  border: none;
+  box-shadow: 0 1px 6px #0002;
+  backdrop-filter: blur(6px);
+}
+.slide-arrow:hover {
+  transform: none;
+  background: var(--panel);
+}
+.previous {
+  left: 8px;
+}
+.next {
+  right: 8px;
+}
+@media (min-width: 651px) {
+  .slide .intro {
+    padding-left: max(6%, 56px);
+  }
+}
 .pager {
   position: absolute;
   bottom: 12px;
@@ -611,7 +636,9 @@ summary:hover {
   border-radius: 8px;
   background: currentColor;
   opacity: 0.55;
-  box-shadow: 0 0 0 1px #ffffff70, 0 1px 3px #0004;
+  box-shadow:
+    0 0 0 1px #ffffff70,
+    0 1px 3px #0004;
 }
 .pager button[aria-pressed="true"]:before {
   width: 22px;
@@ -704,10 +731,21 @@ summary:hover {
 }
 @media (prefers-reduced-motion: no-preference) {
   .slides[data-dragging="false"] .slide {
-    transition: transform 0.6s ease;
+    transition: transform var(--duration, 0.6s) ease;
+  }
+  .slides[data-motion="auto"] {
+    --duration: 0.7s;
+  }
+  .slides[data-motion="button"] {
+    --duration: 0.5s;
   }
 }
 @media (max-width: 650px) {
+  .slide-arrow {
+    top: 68%;
+    width: 36px;
+    height: 36px;
+  }
   .project-row {
     padding: 16px;
     gap: 10px;

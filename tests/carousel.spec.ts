@@ -9,6 +9,13 @@ for (const width of [360, 900, 1440]) {
     await page.goto("/");
     const hero = page.locator(".carousel");
     const pager = hero.locator(".pager");
+    await hero.getByRole("button", { name: "上一张" }).click();
+    await expect(hero.locator(".releases-slide")).not.toHaveAttribute(
+      "inert",
+      "",
+    );
+    await hero.getByRole("button", { name: "下一张" }).click();
+    await expect(hero.locator(".home-slide")).not.toHaveAttribute("inert", "");
     await expect(pager.getByRole("button")).toHaveCount(5);
     await expect(pager).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(pager).toHaveCSS("backdrop-filter", "none");
@@ -68,6 +75,10 @@ test("5 second rotation", async ({ page }) => {
   await page.goto("/");
   await page.getByText("你好，我是坠光").waitFor();
   await page.clock.fastForward(5100);
+  await expect(page.locator(".tools-slide")).toHaveCSS(
+    "transition-duration",
+    "0.7s",
+  );
   await expect(
     page.getByRole("button", { name: "显示工具箱" }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -75,4 +86,10 @@ test("5 second rotation", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "显示创作空间" }),
   ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "下一张" }).click();
+  await expect(page.locator(".lab-slide")).toHaveCSS(
+    "transition-duration",
+    "0.5s",
+  );
+  await expect(page.locator(".lab-slide")).not.toHaveAttribute("inert", "");
 });

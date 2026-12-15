@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Bookmark,
   Image as Picture,
   Sparkles,
@@ -99,12 +101,14 @@ function Graphic({ id, dark }: { id: string; dark: boolean }) {
 
 export function Carousel({ dark }: { dark: boolean }) {
   const [index, setIndex] = useState(0);
+  const [motion, setMotion] = useState<"auto" | "button" | "swipe">("auto");
   const [focused, setFocused] = useState(false);
   const [dragging, drag] = useState(false);
   const start = useRef<number | null>(null);
   const moved = useRef(false);
   const root = useRef<HTMLElement>(null);
-  function shift(n: number) {
+  function shift(n: number, source: typeof motion = "button") {
+    setMotion(source);
     setIndex((i) => (i + n + count) % count);
   }
   useEffect(() => {
@@ -117,7 +121,8 @@ export function Carousel({ dark }: { dark: boolean }) {
     let timer: number | undefined;
     const visible = () => {
       clearTimeout(timer);
-      if (!document.hidden) timer = window.setTimeout(() => shift(1), 5000);
+      if (!document.hidden)
+        timer = window.setTimeout(() => shift(1, "auto"), 5000);
     };
     visible();
     document.addEventListener("visibilitychange", visible);
@@ -145,11 +150,13 @@ export function Carousel({ dark }: { dark: boolean }) {
     >
       <div
         className="slides"
+        data-motion={motion}
         data-dragging={dragging}
         onDragStart={(e) => e.preventDefault()}
         onPointerDown={(e) => {
           if (e.button !== 0 || !e.isPrimary) return;
           start.current = e.clientX;
+          setMotion("swipe");
           moved.current = false;
           drag(true);
           (e.target as HTMLElement)
@@ -167,7 +174,7 @@ export function Carousel({ dark }: { dark: boolean }) {
           const dx = e.clientX - start.current;
           if (Math.abs(dx) > 38) {
             moved.current = true;
-            shift(dx < 0 ? 1 : -1);
+            shift(dx < 0 ? 1 : -1, "swipe");
           }
           end();
         }}
@@ -215,13 +222,30 @@ export function Carousel({ dark }: { dark: boolean }) {
           );
         })}
       </div>
+      <button
+        className="slide-arrow previous"
+        aria-label="上一张"
+        onClick={() => shift(-1)}
+      >
+        <ChevronLeft />
+      </button>
+      <button
+        className="slide-arrow next"
+        aria-label="下一张"
+        onClick={() => shift(1)}
+      >
+        <ChevronRight />
+      </button>
       <div className="pager">
         {slides.map(([id, title], i) => (
           <button
             key={id}
             aria-label={"显示" + title}
             aria-pressed={index === i}
-            onClick={() => setIndex(i)}
+            onClick={() => {
+              setMotion("button");
+              setIndex(i);
+            }}
           />
         ))}
       </div>
