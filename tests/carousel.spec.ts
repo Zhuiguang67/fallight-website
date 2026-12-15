@@ -10,6 +10,8 @@ for (const width of [360, 900, 1440]) {
     const hero = page.locator(".carousel");
     const pager = hero.locator(".pager");
     await expect(pager.getByRole("button")).toHaveCount(5);
+    await expect(pager).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(pager).toHaveCSS("backdrop-filter", "none");
     const frame = (await hero.boundingBox())!;
     const bar = (await pager.boundingBox())!;
     expect(bar.x + bar.width / 2).toBeCloseTo(frame.x + frame.width / 2);
@@ -37,6 +39,12 @@ for (const width of [360, 900, 1440]) {
       ["软件发布中心", "releases"],
     ]) {
       await page.getByRole("button", { name: "显示" + name }).click();
+      if (width === 360) {
+        const slide = page.locator("." + route + "-slide");
+        const copy = (await slide.locator("p").boundingBox())!;
+        const art = (await slide.locator(".hero-art").boundingBox())!;
+        expect(art.y - copy.y - copy.height).toBeLessThan(40);
+      }
       await hero.screenshot({ path: "test-results/" + route + width + ".png" });
       await page
         .locator("." + route + "-slide")
