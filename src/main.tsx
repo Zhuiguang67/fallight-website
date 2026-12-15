@@ -124,6 +124,19 @@ function App() {
                   <a
                     key={id}
                     href={"#" + id}
+                    onPointerDown={(event) => {
+                      if (event.pointerType === "touch")
+                        event.currentTarget.dataset.pressed = "true";
+                    }}
+                    onPointerUp={(event) =>
+                      delete event.currentTarget.dataset.pressed
+                    }
+                    onPointerCancel={(event) =>
+                      delete event.currentTarget.dataset.pressed
+                    }
+                    onPointerLeave={(event) =>
+                      delete event.currentTarget.dataset.pressed
+                    }
                     aria-current={current?.[0] === id ? "page" : undefined}
                   >
                     <i style={{ color }}>

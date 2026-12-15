@@ -91,3 +91,49 @@ test("homepage elements reappear in order on return", async ({ page }) => {
     "none",
   );
 });
+
+test("touch cards press down and mobile theme reveal is slower", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: "no-preference",
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto("/");
+    await page.locator(".home-sequence").evaluate(async (el) => {
+      await Promise.all(
+        el.getAnimations({ subtree: true }).map((a) => a.finished),
+      );
+    });
+    const card = page.locator("nav a").first();
+    await card.scrollIntoViewIfNeeded();
+    const box = (await card.boundingBox())!;
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }],
+    });
+    await expect(card).toHaveCSS("transform", "matrix(0.96, 0, 0, 0.96, 2, 2)");
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchCancel",
+      touchPoints: [],
+    });
+    const duration = await page.evaluate(() => {
+      const html = document.documentElement;
+      html.dataset.wipe = "dark";
+      const value = getComputedStyle(
+        html,
+        "::view-transition-new(root)",
+      ).animationDuration;
+      delete html.dataset.wipe;
+      return value;
+    });
+    expect(duration).toBe("1.333s");
+  } finally {
+    await context.close();
+  }
+});
