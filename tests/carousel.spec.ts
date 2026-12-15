@@ -8,6 +8,12 @@ for (const width of [360, 900, 1440]) {
     });
     await page.goto("/");
     const hero = page.locator(".carousel");
+    const pager = hero.locator(".pager");
+    await expect(pager.getByRole("button")).toHaveCount(5);
+    const frame = (await hero.boundingBox())!;
+    const bar = (await pager.boundingBox())!;
+    expect(bar.x + bar.width / 2).toBeCloseTo(frame.x + frame.width / 2);
+    expect(frame.y + frame.height - bar.y - bar.height).toBeCloseTo(12);
     const drag = async (dx: number) => {
       const box = (await hero.boundingBox())!;
       await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.7);
@@ -49,7 +55,7 @@ for (const width of [360, 900, 1440]) {
     }
   });
 }
-test("5 second rotation and pause", async ({ page }) => {
+test("5 second rotation", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
   await page.getByText("你好，我是坠光").waitFor();
@@ -57,9 +63,8 @@ test("5 second rotation and pause", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "显示工具箱" }),
   ).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "暂停轮播" }).click();
-  await page.clock.fastForward(6000);
+  await page.clock.fastForward(5100);
   await expect(
-    page.getByRole("button", { name: "显示工具箱" }),
+    page.getByRole("button", { name: "显示创作空间" }),
   ).toHaveAttribute("aria-pressed", "true");
 });

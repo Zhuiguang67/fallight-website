@@ -591,22 +591,27 @@ summary:hover {
 }
 .pager {
   position: absolute;
-  bottom: 7%;
-  left: 6%;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   z-index: 2;
 }
 .pager button {
   width: 27px;
-  height: 36px;
+  height: 28px;
   padding: 0;
   background: none;
   border: none;
   transform: none;
   color: var(--ink);
 }
-.pager button:not(:last-child):before {
+.pager button:before {
   content: "";
   width: 7px;
   height: 7px;
@@ -618,9 +623,6 @@ summary:hover {
   width: 22px;
   background: #ed8741;
   opacity: 1;
-}
-.pager svg {
-  width: 15px;
 }
 .hero-art {
   position: absolute;
@@ -747,11 +749,6 @@ summary:hover {
   }
   .slide:after {
     background: linear-gradient(var(--sky) 49%, transparent 64%);
-  }
-  .pager {
-    top: 178px;
-    bottom: auto;
-    left: 6%;
   }
   .dish img {
     width: min(46%, 170px);

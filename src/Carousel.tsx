@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
-  Pause,
-  Play,
   Bookmark,
   Image as Picture,
   Sparkles,
@@ -101,9 +99,7 @@ function Graphic({ id, dark }: { id: string; dark: boolean }) {
 
 export function Carousel({ dark }: { dark: boolean }) {
   const [index, setIndex] = useState(0);
-  const [paused, pause] = useState(
-    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [focused, setFocused] = useState(false);
   const [dragging, drag] = useState(false);
   const start = useRef<number | null>(null);
   const moved = useRef(false);
@@ -112,7 +108,12 @@ export function Carousel({ dark }: { dark: boolean }) {
     setIndex((i) => (i + n + count) % count);
   }
   useEffect(() => {
-    if (paused || dragging) return;
+    if (
+      focused ||
+      dragging ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
     let timer: number | undefined;
     const visible = () => {
       clearTimeout(timer);
@@ -124,7 +125,7 @@ export function Carousel({ dark }: { dark: boolean }) {
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, [index, paused, dragging]);
+  }, [index, focused, dragging]);
   function end() {
     start.current = null;
     drag(false);
@@ -190,8 +191,9 @@ export function Carousel({ dark }: { dark: boolean }) {
                   "translateX(calc(" + offset * 100 + "% + var(--drag, 0px)))",
                 visibility: Math.abs(offset) > 1 ? "hidden" : "visible",
               }}
+              onBlur={() => setFocused(false)}
               onFocus={(e) => {
-                if (e.currentTarget.matches(":focus-visible")) pause(true);
+                if (e.currentTarget.matches(":focus-visible")) setFocused(true);
               }}
             >
               <Graphic id={id} dark={dark} />
@@ -222,12 +224,6 @@ export function Carousel({ dark }: { dark: boolean }) {
             onClick={() => setIndex(i)}
           />
         ))}
-        <button
-          aria-label={paused ? "继续轮播" : "暂停轮播"}
-          onClick={() => pause(!paused)}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
       </div>
     </section>
   );
