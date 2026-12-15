@@ -1,4 +1,5 @@
 import { ArrowLeft, ChevronDown, Download, ImagePlus, MessagesSquare } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 const plugins = [
   {
@@ -28,6 +29,68 @@ const plugins = [
     ],
   },
 ];
+
+function Instructions({ steps }: { steps: string[] }) {
+  const details = useRef<HTMLDetailsElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const animation = useRef<Animation | null>(null);
+  const expanded = useRef(false);
+
+  useEffect(() => () => animation.current?.cancel(), []);
+
+  function toggle() {
+    const panel = details.current!;
+    const body = content.current!;
+    const opening = !expanded.current;
+    expanded.current = opening;
+    const height = panel.open ? body.getBoundingClientRect().height : 0;
+    const opacity = panel.open ? getComputedStyle(body).opacity : "0";
+    animation.current?.cancel();
+    animation.current = null;
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !body.animate) {
+      panel.open = opening;
+      return;
+    }
+    panel.open = true;
+    const next = body.animate(
+      [
+        { height: height + "px", opacity },
+        { height: (opening ? body.scrollHeight : 0) + "px", opacity: opening ? 1 : 0 },
+      ],
+      { duration: 220, easing: "ease-out", fill: "both" },
+    );
+    animation.current = next;
+    next.onfinish = () => {
+      if (animation.current !== next) return;
+      panel.open = opening;
+      animation.current = null;
+      next.cancel();
+    };
+  }
+
+  return (
+    <details ref={details}>
+      <summary
+        onClick={(event) => {
+          event.preventDefault();
+          toggle();
+        }}
+      >
+        使用说明 <ChevronDown size={17} aria-hidden="true" />
+      </summary>
+      <div ref={content} className="instructions-content">
+        <div>
+          <ol>
+            {steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </details>
+  );
+}
 
 export function Tools() {
   return (
@@ -60,20 +123,7 @@ export function Tools() {
                   <Download size={17} />
                   下载 ZIP
                 </a>
-                <details>
-                  <summary>
-                    使用说明 <ChevronDown size={17} aria-hidden="true" />
-                  </summary>
-                  <div className="instructions-content">
-                    <div>
-                      <ol>
-                        {steps.map((step) => (
-                          <li key={step}>{step}</li>
-                        ))}
-                      </ol>
-                    </div>
-                  </div>
-                </details>
+                <Instructions steps={steps} />
               </div>
             </article>
           ),

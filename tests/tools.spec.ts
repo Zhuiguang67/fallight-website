@@ -53,11 +53,23 @@ test("instructions look like a button and open with a quick dropdown", async ({ 
   await summary.focus();
   await page.keyboard.press("Enter");
   await expect(details).toHaveAttribute("open", "");
-  await expect(details.locator(".instructions-content")).toHaveCSS(
-    "animation-duration",
-    "0.22s",
-  );
   await expect(details.locator("ol")).toBeVisible();
   await page.keyboard.press("Space");
   await expect(details.locator("ol")).toBeHidden();
+  for (const opening of [true, false, true, false]) {
+    const timing = await summary.evaluate((el) => {
+      (el as HTMLElement).click();
+      const body = el.parentElement!.querySelector(".instructions-content")!;
+      const animation = body.getAnimations()[0];
+      return animation?.effect?.getTiming().duration;
+    });
+    expect(timing).toBe(220);
+    await expect
+      .poll(() => details.locator(".instructions-content").evaluate((el) => el.getAnimations().length))
+      .toBe(0);
+    await expect
+      .poll(() => details.evaluate((el: HTMLDetailsElement) => el.open))
+      .toBe(opening);
+    await expect(details.locator("ol"))[opening ? "toBeVisible" : "toBeHidden"]();
+  }
 });
