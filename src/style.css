@@ -30,25 +30,40 @@ html {
   mix-blend-mode: normal;
 }
 html[data-wipe="dark"]::view-transition-new(root) {
-  animation: reveal-dark 650ms ease-in-out both;
+  animation: reveal-dark 800ms ease-in-out both;
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(var(--edge) - 12%),
+    transparent calc(var(--edge) + 12%)
+  );
 }
 html[data-wipe="light"]::view-transition-new(root) {
-  animation: reveal-light 650ms ease-in-out both;
+  animation: reveal-light 800ms ease-in-out both;
+  mask-image: linear-gradient(
+    to top,
+    black calc(var(--edge) - 12%),
+    transparent calc(var(--edge) + 12%)
+  );
+}
+@property --edge {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
 }
 @keyframes reveal-dark {
   from {
-    clip-path: inset(0 0 100% 0);
+    --edge: -12%;
   }
   to {
-    clip-path: inset(0);
+    --edge: 112%;
   }
 }
 @keyframes reveal-light {
   from {
-    clip-path: inset(100% 0 0 0);
+    --edge: -12%;
   }
   to {
-    clip-path: inset(0);
+    --edge: 112%;
   }
 }
 * {
