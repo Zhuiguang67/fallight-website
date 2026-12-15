@@ -9,6 +9,7 @@ import {
   Images,
 } from "lucide-react";
 import "./studio.css";
+import { touchFeedback } from "./touchFeedback";
 
 const categories = ["全部", "知识笔记", "视觉作品", "其他创作"] as const;
 const assets = import.meta.glob<string>("./art/*.{png,webp}", {
@@ -44,6 +45,7 @@ function Artwork({ item }: { item: Wallpaper }) {
     <article>
       <button
         className="art-preview"
+        {...touchFeedback}
         aria-label={"预览" + title}
         onClick={() => {
           setOpened(true);

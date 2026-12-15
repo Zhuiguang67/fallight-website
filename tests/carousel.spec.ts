@@ -105,7 +105,7 @@ test("5 second rotation", async ({ page }) => {
   await expect(page.locator(".lab-slide")).not.toHaveAttribute("inert", "");
 });
 
-test("desktop arrows appear on hover and hide after leaving", async ({
+test("desktop arrows fade when entering and leaving", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -121,7 +121,7 @@ test("desktop arrows appear on hover and hide after leaving", async ({
     "background-color",
     "rgba(0, 0, 0, 0)",
   );
-  await expect(arrows.first()).toHaveCSS("transition-duration", "0s");
+  await expect(arrows.first()).toHaveCSS("transition-duration", "0.5s");
   await expect(arrows.first()).toHaveCSS("transition-delay", "0s");
   await check("0");
   await hero.hover();
@@ -130,8 +130,9 @@ test("desktop arrows appear on hover and hide after leaving", async ({
   await check("1");
   await hero.getByRole("button", { name: "下一张" }).click();
   await page.mouse.move(10, 10);
-  await check("0");
   await expect(arrows.first()).toHaveCSS("pointer-events", "none");
+  await expect(arrows.first()).toHaveCSS("transition-delay", "0s");
+  await check("0");
   await hero.hover();
   await check("1");
   await page.mouse.move(10, 10);

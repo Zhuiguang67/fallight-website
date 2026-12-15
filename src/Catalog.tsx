@@ -2,6 +2,7 @@ import { Activity, ArrowLeft, ChevronRight } from "lucide-react";
 
 import { Lab } from "./Lab";
 import { Releases } from "./Releases";
+import { touchFeedback } from "./touchFeedback";
 export const projects = [
   {
     group: "lab",
@@ -37,7 +38,7 @@ export function Catalog({ group }: { group: "lab" | "releases" }) {
       {projects
         .filter((p) => p.group === group)
         .map((project) => (
-          <a key={project.href} href={project.href} className="project-row">
+          <a key={project.href} href={project.href} className="project-row" {...touchFeedback}>
             {project.icon}
             <div>
               <h2>
