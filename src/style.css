@@ -489,8 +489,59 @@ summary:hover {
 .plugin-actions summary {
   margin-left: 134px;
   width: fit-content;
-  line-height: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  list-style: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.plugin-actions summary::-webkit-details-marker {
+  display: none;
+}
+.plugin-actions summary:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 3px;
+}
+.plugin-actions details[open] summary {
+  border-color: var(--accent);
+}
+.plugin-actions details[open] summary svg {
+  rotate: 180deg;
+}
+.instructions-content {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.instructions-content > div {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plugin-actions summary svg {
+    transition: rotate 180ms ease;
+  }
+  .plugin-actions details[open] .instructions-content {
+    animation: instructions-drop 220ms ease-out;
+  }
+}
+@keyframes instructions-drop {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
 }
 .plugin-actions ol {
   line-height: 1.8;

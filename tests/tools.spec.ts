@@ -43,3 +43,21 @@ for (const width of [360, 768, 1440]) {
     ).toBe(width);
   });
 }
+
+test("instructions look like a button and open with a quick dropdown", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#tools");
+  const details = page.locator(".plugin-actions details").first();
+  const summary = details.locator("summary");
+  await expect(summary).toHaveCSS("border-radius", "10px");
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  await expect(details).toHaveAttribute("open", "");
+  await expect(details.locator(".instructions-content")).toHaveCSS(
+    "animation-duration",
+    "0.22s",
+  );
+  await expect(details.locator("ol")).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect(details.locator("ol")).toBeHidden();
+});

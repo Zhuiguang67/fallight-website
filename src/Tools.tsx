@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, ImagePlus, MessagesSquare } from "lucide-react";
+import { ArrowLeft, ChevronDown, Download, ImagePlus, MessagesSquare } from "lucide-react";
 
 const plugins = [
   {
@@ -61,12 +61,18 @@ export function Tools() {
                   下载 ZIP
                 </a>
                 <details>
-                  <summary>使用说明</summary>
-                  <ol>
-                    {steps.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ol>
+                  <summary>
+                    使用说明 <ChevronDown size={17} aria-hidden="true" />
+                  </summary>
+                  <div className="instructions-content">
+                    <div>
+                      <ol>
+                        {steps.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  </div>
                 </details>
               </div>
             </article>
