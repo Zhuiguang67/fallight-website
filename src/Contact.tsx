@@ -43,12 +43,11 @@ export function Contact() {
       {open && (
         <div className="contact-panel" id="contact-panel" aria-label="联系方式">
           <dl>
-            <div><dt>联系电话</dt><dd><a href="tel:19924233077">19924233077</a></dd></div>
             <div><dt>QQ邮箱</dt><dd><a href="mailto:706159487@qq.com">706159487@qq.com</a></dd></div>
             <div><dt>Google邮箱</dt><dd><a href="mailto:zhuiguang18@gmail.com">zhuiguang18@gmail.com</a></dd></div>
             <div><dt>微信</dt><dd>zkx188016</dd></div>
             <div><dt>QQ</dt><dd>706519487</dd></div>
-            <div><dt>X</dt><dd><a href="https://x.com/GZhui" target="_blank" rel="noreferrer">GZhui</a></dd></div>
+            <div><dt>X</dt><dd><a href="https://x.com/GZhuiesg6" target="_blank" rel="noreferrer">GZhuiesg6</a></dd></div>
             <div><dt>INS</dt><dd><a href="https://www.instagram.com/FALLIGHT/" target="_blank" rel="noreferrer">FALLIGHT</a></dd></div>
           </dl>
         </div>

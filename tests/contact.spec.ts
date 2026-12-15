@@ -18,8 +18,9 @@ for (const width of [320, 390, 1440]) {
     await trigger.click();
     const panel = page.locator("#contact-panel");
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await expect(panel.locator("dt")).toHaveCount(7);
-    await expect(panel.locator('a[href^="tel:"]')).toHaveCount(1);
+    await expect(panel.locator("dt")).toHaveCount(6);
+    await expect(panel.locator('a[href^="tel:"]')).toHaveCount(0);
+    await expect(panel.getByRole("link", { name: "GZhuiesg6" })).toHaveAttribute("href", "https://x.com/GZhuiesg6");
     await expect(panel.locator('a[href^="mailto:"]')).toHaveCount(2);
     const box = (await panel.boundingBox())!;
     expect(box.x).toBeGreaterThanOrEqual(0);
