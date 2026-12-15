@@ -141,3 +141,24 @@ test("desktop arrows appear on hover and hide after leaving", async ({
   await arrows.first().focus();
   await check("1");
 });
+
+test("desktop wheel only changes slides over the carousel", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const hero = page.locator(".carousel");
+  await hero.hover();
+  await page.mouse.wheel(0, 100);
+  await page.mouse.wheel(0, 100);
+  await expect(hero.locator(".tools-slide")).not.toHaveAttribute("inert", "");
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.waitForTimeout(600);
+  await page.mouse.wheel(0, -100);
+  await expect(hero.locator(".home-slide")).not.toHaveAttribute("inert", "");
+  await page.mouse.move(20, 300);
+  await page.mouse.wheel(0, 120);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await expect(hero.locator(".home-slide")).not.toHaveAttribute("inert", "");
+});

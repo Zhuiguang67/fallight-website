@@ -41,7 +41,7 @@ npm run check:worker
 
 构建先检查类型，再生成 dist。Playwright 自动启动生产预览服务，需要本机有 Edge 且 4175 端口空闲。其他系统可执行 `npx playwright install chromium` 并设置环境变量 `BROWSER_CHANNEL=chromium`。测试覆盖 360、768、1440 像素宽度、主题记忆及四个模块导航。最后一步用 Wrangler 模拟部署，不上传文件。手动预览用 `npm run preview`。
 
-首页轮播在 `src/Carousel.tsx`，每 5 秒切换，支持左右滑动、方向键和底部居中的指示点。实验室和软件发布中心共用 `src/Catalog.tsx`。新增项目时在 projects 中登记所属分区、图标、简介、唯一链接和对应详情组件。
+首页轮播在 `src/Carousel.tsx`，每 5 秒切换，支持左右滑动、方向键和底部居中的指示点。电脑上将鼠标移至轮播图，滚轮向下切到下一张，向上切到上一张。实验室和软件发布中心共用 `src/Catalog.tsx`。新增项目时在 projects 中登记所属分区、图标、简介、唯一链接和对应详情组件。
 
 ## Cloudflare 部署
 

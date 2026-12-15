@@ -112,6 +112,40 @@ export function Carousel({ dark }: { dark: boolean }) {
     setIndex((i) => (i + n + count) % count);
   }
   useEffect(() => {
+    const hero = root.current!;
+    let accumulated = 0;
+    let lastEvent = -Infinity;
+    let lastShift = -Infinity;
+    function wheel(event: WheelEvent) {
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        start.current !== null ||
+        !matchMedia("(min-width: 651px) and (any-pointer: fine)").matches
+      )
+        return;
+      const delta =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+          ? event.deltaX
+          : event.deltaY;
+      if (!delta) return;
+      event.preventDefault();
+      const now = performance.now();
+      const gap = now - lastEvent;
+      lastEvent = now;
+      // Ignore the rest of an inertial gesture after switching slides.
+      if (now - lastShift < 500 || (accumulated === 0 && gap < 120)) return;
+      if (gap > 160 || accumulated * delta < 0) accumulated = 0;
+      accumulated += delta * (event.deltaMode === 0 ? 1 : 40);
+      if (Math.abs(accumulated) < 35) return;
+      shift(Math.sign(accumulated));
+      accumulated = 0;
+      lastShift = now;
+    }
+    hero.addEventListener("wheel", wheel, { passive: false });
+    return () => hero.removeEventListener("wheel", wheel);
+  }, []);
+  useEffect(() => {
     if (
       focused ||
       dragging ||
