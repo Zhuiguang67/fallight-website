@@ -6,7 +6,7 @@
   --line: #e8e4de;
   --sky: #fff9ee;
 }
-[data-theme="dark"] {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0e1219;
   --panel: #181e28;
@@ -14,6 +14,42 @@
   --sub: #b2bbc9;
   --line: #2c3441;
   --sky: #121924;
+  --highlight: #a8c9ff;
+  --arrow: #b8d3ff;
+}
+:root {
+  --highlight: #f28540;
+  --arrow: #ed8741;
+}
+html {
+  background: var(--bg);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-wipe="dark"]::view-transition-new(root) {
+  animation: reveal-dark 650ms ease-in-out both;
+}
+html[data-wipe="light"]::view-transition-new(root) {
+  animation: reveal-light 650ms ease-in-out both;
+}
+@keyframes reveal-dark {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes reveal-light {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 * {
   box-sizing: border-box;
@@ -126,7 +162,7 @@ h1 {
   margin-top: 25px;
 }
 h1 span {
-  color: #f28540;
+  color: var(--highlight);
 }
 p {
   line-height: 1.8;
@@ -650,11 +686,14 @@ summary:hover {
     stroke-width: 0.9;
     filter: drop-shadow(0 0 1px var(--panel));
   }
+  .carousel .slide-arrow {
+    color: var(--arrow);
+  }
   .carousel:has(.notes-slide:not([inert])) .next {
     color: white;
   }
   .carousel .slide-arrow:hover {
-    color: #ed8741;
+    color: white;
   }
   .slide .intro {
     padding-left: max(6%, 56px);
@@ -691,7 +730,7 @@ summary:hover {
 }
 .pager button[aria-pressed="true"]:before {
   width: 22px;
-  background: #ed8741;
+  background: var(--highlight);
   opacity: 1;
 }
 .hero-art {

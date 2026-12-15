@@ -1,5 +1,6 @@
 import { useState, useEffect, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
 import {
   Sun,
   Moon,
@@ -63,7 +64,24 @@ function App() {
   }, [dark]);
   function toggle() {
     const next = dark ? "light" : "dark";
-    setTheme(next);
+    const apply = () => {
+      flushSync(() => setTheme(next));
+      document.documentElement.dataset.theme = next;
+    };
+    const doc = document as Document & {
+      startViewTransition?: (update: () => void) => { finished: Promise<void> };
+    };
+    if (
+      doc.startViewTransition &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.documentElement.dataset.wipe = next;
+      const transition = doc.startViewTransition(apply);
+      void transition.finished.finally(() => {
+        if (document.documentElement.dataset.wipe === next)
+          delete document.documentElement.dataset.wipe;
+      });
+    } else apply();
     try {
       localStorage.theme = next;
     } catch {}

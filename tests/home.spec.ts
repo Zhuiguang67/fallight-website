@@ -28,3 +28,27 @@ for (const width of [360, 768, 1440]) {
     }
   });
 }
+
+test("theme colors and directional transition", async ({ page }) => {
+  await page.emulateMedia({
+    colorScheme: "light",
+    reducedMotion: "no-preference",
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "切换深色模式" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("h1 span")).toHaveCSS(
+    "color",
+    "rgb(168, 201, 255)",
+  );
+  await expect(page.locator(".pager button[aria-pressed=true]")).toHaveCSS(
+    "color",
+    "rgb(247, 245, 239)",
+  );
+  await page.getByRole("button", { name: "切换浅色模式" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("h1 span")).toHaveCSS("color", "rgb(242, 133, 64)");
+  await page.locator(".carousel").hover();
+  await page.locator(".next").hover();
+  await expect(page.locator(".next")).toHaveCSS("color", "rgb(255, 255, 255)");
+});
