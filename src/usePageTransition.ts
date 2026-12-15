@@ -11,6 +11,8 @@ export function usePageTransition() {
     const restoration = history.scrollRestoration;
     history.scrollRestoration = "manual";
     let fade: Animation | undefined;
+    let entryIndex = window.navigation?.currentEntry?.index;
+    let speed = 1;
 
     function stopFade() {
       if (!fade) return;
@@ -27,12 +29,20 @@ export function usePageTransition() {
       if (!reduced.matches && page.animate) {
         fade = page.animate(
           { opacity: [0, 1] },
-          { duration: 600, easing: "ease-out" },
+          { duration: 600 / speed, easing: "ease-out" },
         );
       }
     }
 
-    function navigate() {
+    function navigate(event: HashChangeEvent) {
+      const nextIndex = window.navigation?.currentEntry?.index;
+      const back =
+        nextIndex != null && entryIndex != null && nextIndex < entryIndex;
+      entryIndex = nextIndex;
+      // Returning through a link adds a history entry even when moving up a level.
+      const from = new URL(event.oldURL).hash;
+      const to = new URL(event.newURL).hash;
+      speed = back || !to || from.startsWith(to + "/") ? 2 : 1;
       if (reduced.matches || !page.animate) {
         showDestination();
         return;
@@ -42,7 +52,7 @@ export function usePageTransition() {
       fade = page.animate(
         { opacity: [opacity, 0] },
         {
-          duration: 400 * opacity,
+          duration: (400 * opacity) / speed,
           easing: "ease-in",
           fill: "forwards",
         },

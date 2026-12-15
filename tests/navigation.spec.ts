@@ -88,3 +88,34 @@ test("reduced motion keeps content visible", async ({ page }) => {
     await page.locator(".page").evaluate((el) => el.getAnimations().length),
   ).toBe(0);
 });
+
+test("return links and browser back use half-duration fades", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#lab/rlc");
+  await page.evaluate(() => {
+    const container = document.querySelector<HTMLElement>(".page")!;
+    const animate = container.animate.bind(container);
+    container.animate = (frames, options) => {
+      const animation = animate(frames, options);
+      container.dataset.timings =
+        (container.dataset.timings ?? "") +
+        animation.effect!.getTiming().duration +
+        ",";
+      return animation;
+    };
+  });
+  await page.locator(".back").click();
+  await settled(page, "实验室");
+  await page.locator("nav a[href='#notes']").click();
+  await settled(page, "创作空间");
+  await page.goBack();
+  await settled(page, "实验室");
+  await page.locator(".back").click();
+  await settled(page, "Fallight.");
+  await expect(page.locator(".page")).toHaveAttribute(
+    "data-timings",
+    "200,300,400,600,200,300,200,300,",
+  );
+});
