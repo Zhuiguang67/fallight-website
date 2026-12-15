@@ -48,7 +48,7 @@ export function Contact() {
             <div><dt>微信</dt><dd>zkx188016</dd></div>
             <div><dt>QQ</dt><dd>706519487</dd></div>
             <div><dt>X</dt><dd><a href="https://x.com/GZhuiesg6" target="_blank" rel="noreferrer">GZhuiesg6</a></dd></div>
-            <div><dt>INS</dt><dd><a href="https://www.instagram.com/FALLIGHT/" target="_blank" rel="noreferrer">FALLIGHT</a></dd></div>
+            <div><dt>INS</dt><dd><a href="https://www.instagram.com/fallight111/" target="_blank" rel="noreferrer">fallight111</a></dd></div>
           </dl>
         </div>
       )}
