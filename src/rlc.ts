@@ -123,6 +123,8 @@ export function drawChart(
 ) {
   const { ctx, W, H } = fitCanvas(cv);
   ctx.clearRect(0, 0, W, H);
+  // A resize can briefly leave the canvas too small for the plot margins.
+  if (W <= 32 || H <= 32) return;
   const { w0, zeta } = computeParams(state.R, state.L, state.C);
   const kind = dampingKind(zeta);
   const palette = dark

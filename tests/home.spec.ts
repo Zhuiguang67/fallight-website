@@ -81,7 +81,11 @@ test("homepage elements reappear in order on return", async ({ page }) => {
       ".home-sequence > .carousel, .home-sequence > h2, .home-sequence > nav a",
     )
     .evaluateAll((els) => els.map((el) => getComputedStyle(el).animationDelay));
-  expect(delays).toEqual(["0s", "0.1s", "0.18s", "0.25s", "0.32s", "0.39s"]);
+  expect(delays).toEqual(["0s", "0.4s", "0.7s", "1s", "1.3s", "1.6s"]);
+  await expect(page.locator(".home-sequence > .carousel")).toHaveCSS(
+    "animation-duration",
+    "0.85s",
+  );
   await page.locator("nav a").nth(2).click();
   await page.goBack();
   await expect(page.locator(".home-sequence")).toBeVisible();
@@ -110,6 +114,7 @@ test("touch cards press down and mobile theme reveal is slower", async ({
       );
     });
     const card = page.locator("nav a").first();
+    await expect(card).toHaveCSS("-webkit-tap-highlight-color", "rgba(0, 0, 0, 0)");
     await card.scrollIntoViewIfNeeded();
     const box = (await card.boundingBox())!;
     const cdp = await context.newCDPSession(page);
