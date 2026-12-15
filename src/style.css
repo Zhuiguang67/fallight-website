@@ -146,6 +146,95 @@ header {
   letter-spacing: -1px;
   font-weight: bold;
 }
+.contact {
+  position: relative;
+}
+.contact-trigger {
+  width: auto;
+  height: 46px;
+  padding: 0 10px 0 4px;
+  border-radius: 24px;
+  gap: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.contact-trigger:hover {
+  transform: none;
+}
+.contact-avatar {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 40px;
+}
+.contact-avatar img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.contact-mail {
+  position: absolute;
+  bottom: 0;
+  left: 6px;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 15px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--panel);
+}
+.contact-panel {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(320px, 90vw);
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px #0003;
+}
+.contact-panel dl,
+.contact-panel dd {
+  margin: 0;
+}
+.contact-panel dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+}
+.contact-panel dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.contact-panel dt {
+  color: var(--sub);
+  white-space: nowrap;
+}
+.contact-panel dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.contact-panel a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-panel {
+    animation: contact-drop 200ms ease-out;
+  }
+}
+@keyframes contact-drop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 a,
 button {
   color: inherit;
@@ -358,9 +447,17 @@ footer {
 }
 @media (max-width: 650px) {
   header {
+    position: relative;
     height: 76px;
-    gap: 14px;
+    gap: 10px;
   }
+  .contact { position: static; }
+  .contact-panel { top: calc(100% - 5px); }
+  .contact-trigger { height: 40px; gap: 5px; padding: 0 7px 0 3px; }
+  .contact-avatar { width: 30px; height: 34px; }
+  .contact-avatar img { width: 30px; height: 30px; }
+  .contact-mail { width: 20px; height: 13px; left: 5px; }
+  .contact-mail svg { width: 12px; height: 12px; }
   .intro {
     height: 378px;
     padding: 24px 7%;
@@ -404,6 +501,12 @@ footer {
   footer {
     margin-top: 32px;
   }
+}
+@media (max-width: 390px) {
+  header { gap: 7px; }
+  .brand { font-size: 19px; gap: 3px; }
+  .brand img { width: 28px; }
+  header > a:not(.brand) svg { display: none; }
 }
 nav i img,
 .app-info img {

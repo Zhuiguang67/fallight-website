@@ -14,6 +14,7 @@ import { Catalog, projects } from "./Catalog";
 
 import { Tools } from "./Tools";
 import { Studio } from "./Studio";
+import { Contact } from "./Contact";
 
 import { usePageTransition } from "./usePageTransition";
 import "./style.css";
@@ -93,6 +94,7 @@ function App() {
           <img width="34" alt="" src="/mark.svg" />
           Fallight
         </a>
+        <Contact />
         <a href="https://github.com/Zhuiguang67">
           GitHub <ArrowUpRight size={16} />
         </a>
