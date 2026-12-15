@@ -121,8 +121,8 @@ test("desktop arrows appear on hover and hide after leaving", async ({
     "background-color",
     "rgba(0, 0, 0, 0)",
   );
-  await expect(arrows.first()).toHaveCSS("transition-duration", "0.5s");
-  await expect(arrows.first()).toHaveCSS("transition-delay", "1.5s");
+  await expect(arrows.first()).toHaveCSS("transition-duration", "0s");
+  await expect(arrows.first()).toHaveCSS("transition-delay", "0s");
   await check("0");
   await hero.hover();
   await expect(arrows.first()).toHaveCSS("transition-delay", "0s");
@@ -130,10 +130,9 @@ test("desktop arrows appear on hover and hide after leaving", async ({
   await check("1");
   await hero.getByRole("button", { name: "下一张" }).click();
   await page.mouse.move(10, 10);
-  await page.waitForTimeout(900);
-  await check("1");
+  await check("0");
+  await expect(arrows.first()).toHaveCSS("pointer-events", "none");
   await hero.hover();
-  await page.waitForTimeout(950);
   await check("1");
   await page.mouse.move(10, 10);
   await check("0");

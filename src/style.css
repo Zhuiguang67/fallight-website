@@ -772,13 +772,13 @@ summary:hover {
   .carousel .slide-arrow {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 500ms ease 1.5s;
+    transition: none;
   }
   .carousel:hover .slide-arrow,
   .carousel:has(:focus-visible) .slide-arrow {
     opacity: 1;
     pointer-events: auto;
-    transition-delay: 0s;
+    transition: opacity 500ms ease;
   }
   @media (prefers-reduced-motion: reduce) {
     .carousel .slide-arrow {
