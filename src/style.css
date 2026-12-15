@@ -186,6 +186,9 @@ header {
   color: var(--ink);
   background: var(--panel);
 }
+:root:not([data-theme="dark"]) .contact-mail {
+  color: #ed8741;
+}
 .contact-panel {
   position: absolute;
   z-index: 10;

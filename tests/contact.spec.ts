@@ -1,5 +1,14 @@
 import { test, expect } from "@playwright/test";
 
+test("mail icon uses orange only in light mode", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const icon = page.locator(".contact-mail");
+  await expect(icon).toHaveCSS("color", "rgb(237, 135, 65)");
+  await page.getByRole("button", { name: "切换深色模式" }).click();
+  await expect(icon).toHaveCSS("color", "rgb(247, 245, 239)");
+});
+
 for (const width of [320, 390, 1440]) {
   test("contact dropdown " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
