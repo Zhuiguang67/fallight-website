@@ -766,7 +766,7 @@ summary:hover {
 }
 @media (max-width: 650px) {
   .slide-arrow {
-    top: 68%;
+    top: 60%;
     width: 36px;
     height: 36px;
   }

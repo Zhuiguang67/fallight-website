@@ -22,6 +22,14 @@ for (const width of [360, 900, 1440]) {
     await expect(pager).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(pager).toHaveCSS("backdrop-filter", "none");
     const frame = (await hero.boundingBox())!;
+    for (const arrow of await hero.locator(".slide-arrow").all()) {
+      const box = (await arrow.boundingBox())!;
+      const center = box.y + box.height / 2;
+      expect((frame.y + frame.height - center) / frame.height).toBeCloseTo(
+        width <= 650 ? 0.4 : 0.5,
+        3,
+      );
+    }
     const bar = (await pager.boundingBox())!;
     expect(bar.x + bar.width / 2).toBeCloseTo(frame.x + frame.width / 2);
     expect(frame.y + frame.height - bar.y - bar.height).toBeCloseTo(12);
