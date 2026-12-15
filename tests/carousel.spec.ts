@@ -9,6 +9,8 @@ for (const width of [360, 900, 1440]) {
     await page.goto("/");
     const hero = page.locator(".carousel");
     const pager = hero.locator(".pager");
+    if (width > 650) await hero.hover();
+    await expect(hero.locator(".previous")).toHaveCSS("opacity", "1");
     await hero.getByRole("button", { name: "上一张" }).click();
     await expect(hero.locator(".releases-slide")).not.toHaveAttribute(
       "inert",
@@ -86,10 +88,40 @@ test("5 second rotation", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "显示创作空间" }),
   ).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".carousel").hover();
   await page.getByRole("button", { name: "下一张" }).click();
   await expect(page.locator(".lab-slide")).toHaveCSS(
     "transition-duration",
     "0.5s",
   );
   await expect(page.locator(".lab-slide")).not.toHaveAttribute("inert", "");
+});
+
+test("desktop arrows appear on hover and hide after leaving", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const hero = page.locator(".carousel");
+  const arrows = hero.locator(".slide-arrow");
+  const check = async (value: string) => {
+    for (const arrow of await arrows.all())
+      await expect(arrow).toHaveCSS("opacity", value);
+  };
+  await expect(arrows).toHaveCount(2);
+  await check("0");
+  await hero.hover();
+  await check("1");
+  await hero.getByRole("button", { name: "下一张" }).click();
+  await page.mouse.move(10, 10);
+  await page.waitForTimeout(900);
+  await check("1");
+  await hero.hover();
+  await page.waitForTimeout(950);
+  await check("1");
+  await page.mouse.move(10, 10);
+  await check("0");
+  await page.keyboard.press("Tab");
+  await arrows.first().focus();
+  await check("1");
 });

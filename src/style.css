@@ -591,14 +591,38 @@ summary:hover {
   z-index: 2;
   top: 50%;
   translate: 0 -50%;
-  background: color-mix(in srgb, var(--panel) 76%, transparent);
-  border: none;
+  color: white;
+  background: rgb(22 26 35 / 62%);
+  border: 1px solid #fff6;
   box-shadow: 0 1px 6px #0002;
   backdrop-filter: blur(6px);
 }
 .slide-arrow:hover {
   transform: none;
-  background: var(--panel);
+  background: rgb(22 26 35 / 84%);
+}
+.slide-arrow svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.5;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 651px) {
+  .carousel .slide-arrow {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease 1.5s;
+  }
+  .carousel:hover .slide-arrow,
+  .carousel:has(:focus-visible) .slide-arrow {
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel .slide-arrow {
+      transition-duration: 0s;
+    }
+  }
 }
 .previous {
   left: 8px;
