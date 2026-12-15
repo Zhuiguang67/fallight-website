@@ -8,11 +8,12 @@ import {
   FlaskConical,
   Toolbox,
 } from "lucide-react";
-import { Landscape } from "./Landscape";
-import { Releases } from "./Releases";
+import { Carousel } from "./Carousel";
+import { Catalog, projects } from "./Catalog";
+
 import { Tools } from "./Tools";
 import { Studio } from "./Studio";
-import { Lab } from "./Lab";
+
 import { usePageTransition } from "./usePageTransition";
 import "./style.css";
 function NoodleIcon() {
@@ -30,17 +31,24 @@ function App() {
   const [system, setSystem] = useState(media.matches);
   const { hash, pageRef } = usePageTransition();
   const dark = theme ? theme === "dark" : system;
-  const current = sections.find(([id]) => hash === "#" + id);
+  const detail = projects.find((item) => hash === item.href);
+  const current = sections.find(([id]) =>
+    detail ? detail.group === id : hash === "#" + id,
+  );
   const route = current?.[0];
   useEffect(() => {
     const titles = {
       tools: "工具箱 · Fallight",
-      lab: "RLC 模拟器 · 实验室 | Fallight",
+      lab: "实验室 · Fallight",
       notes: "创作空间 · Fallight",
-      releases: "吃了吗 · 软件发布中心 | Fallight",
+      releases: "软件发布中心 · Fallight",
     };
-    document.title = route ? titles[route] : "Fallight · 坠光的个人主页";
-  }, [route]);
+    document.title = detail
+      ? detail.title + " · " + titles[detail.group]
+      : route
+        ? titles[route]
+        : "Fallight · 坠光的个人主页";
+  }, [route, detail]);
   useEffect(() => {
     function change() {
       setSystem(media.matches);
@@ -79,27 +87,18 @@ function App() {
       </header>
       <div ref={pageRef} className="page">
         <main>
-          {route === "releases" ? (
-            <Releases />
+          {detail ? (
+            <detail.Page dark={dark} />
           ) : (
             <>
               {route === "tools" ? (
                 <Tools />
               ) : route === "notes" ? (
                 <Studio />
-              ) : route === "lab" ? (
-                <Lab dark={dark} />
+              ) : route ? (
+                <Catalog group={route} />
               ) : (
-                <section>
-                  <Landscape dark={dark} />
-                  <div className="intro">
-                    <strong>你好，我是坠光</strong>
-                    <h1>
-                      Fallight<span>.</span>
-                    </h1>
-                    <p>在这里，记录学习的足迹，分享自己做的小工具。</p>
-                  </div>
-                </section>
+                <Carousel dark={dark} />
               )}
               <h2>探索空间</h2>
               <nav>

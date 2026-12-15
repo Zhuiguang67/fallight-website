@@ -10,6 +10,9 @@ for (const width of [360, 768, 1440]) {
       colorScheme: width === 768 ? "dark" : "light",
     });
     await page.goto("/#lab");
+    await expect(page.locator("canvas")).toHaveCount(0);
+    await page.getByRole("link", { name: /串联 RLC/ }).click();
+    await expect(page).toHaveURL(/#lab\/rlc$/);
     await expect(
       page.getByRole("heading", { name: "串联 RLC 模拟器" }),
     ).toBeVisible();

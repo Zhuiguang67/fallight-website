@@ -88,7 +88,7 @@ section {
   background: var(--sky);
 }
 canvas,
-section:after {
+.slide:after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -96,7 +96,7 @@ section:after {
   object-fit: cover;
   object-position: 74% center;
 }
-section:after {
+.slide:after {
   content: "";
   background: linear-gradient(90deg, var(--sky) 25%, transparent 66%);
 }
@@ -209,7 +209,7 @@ footer {
     top: auto;
     object-position: 83% center;
   }
-  section:after {
+  .slide:after {
     background: linear-gradient(var(--sky) 45%, transparent 68%);
   }
   h1 {
@@ -515,5 +515,251 @@ summary:hover {
   }
   .features p {
     margin: 3px 0 0 34px;
+  }
+}
+
+.project-row {
+  display: flex;
+  gap: 20px;
+  background: var(--panel);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin-bottom: 14px;
+}
+.project-row:hover {
+  border-color: #ed985f;
+}
+.project-row i,
+.project-row img {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  color: #9374ca;
+}
+.project-row h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.project-row small {
+  margin-left: 10px;
+}
+.project-row p {
+  max-width: none;
+  color: var(--sub);
+}
+.project-row > svg {
+  margin-left: auto;
+  flex: none;
+  color: var(--sub);
+}
+.carousel {
+  isolation: isolate;
+}
+.slides {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  display: grid;
+}
+.slide {
+  display: block;
+  grid-area: 1/1;
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+}
+.slide:focus-visible {
+  outline-offset: -5px;
+}
+.slide-title {
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 12px 0 18px;
+}
+.slide-title svg {
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: 8px;
+}
+.slide .intro {
+  padding-bottom: 36px;
+}
+.slide p {
+  max-width: 46%;
+}
+.pager {
+  position: absolute;
+  bottom: 7%;
+  left: 6%;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+.pager button {
+  width: 27px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  border: none;
+  transform: none;
+  color: var(--ink);
+}
+.pager button:not(:last-child):before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 8px;
+  background: currentColor;
+  opacity: 0.3;
+}
+.pager button[aria-pressed="true"]:before {
+  width: 22px;
+  background: #ed8741;
+  opacity: 1;
+}
+.pager svg {
+  width: 15px;
+}
+.hero-art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 62%;
+  object-fit: cover;
+  object-position: 70% center;
+  display: grid;
+  place-items: center;
+}
+.notes-slide:after {
+  background: linear-gradient(90deg, var(--sky) 39%, transparent 68%);
+}
+.dish,
+.desk,
+.scope {
+  padding-left: 10%;
+  background: radial-gradient(ellipse at 65% 50%, #f6a55380, transparent 70%);
+}
+.dish img {
+  width: 46%;
+  border-radius: 24%;
+  transform: rotate(9deg);
+  box-shadow: 0 22px 45px #82391344;
+}
+.scope {
+  background: radial-gradient(ellipse at 60% 50%, #9380e18a, transparent 72%);
+}
+.scope svg {
+  width: 77%;
+  filter: drop-shadow(0 15px 15px #2a214533);
+  transform: rotate(-4deg);
+}
+.browser-art {
+  width: 67%;
+  aspect-ratio: 1.55;
+  background: #fffaf3;
+  box-shadow: 0 16px 32px #78340d35;
+  transform: rotate(-7deg);
+  border-radius: 16px;
+  color: #e38044;
+  position: relative;
+}
+.browser-art div {
+  background: #f7dbc3;
+  padding: 3% 6%;
+  font-size: 12px;
+  border-radius: 16px 16px 0 0;
+}
+.browser-art:before {
+  content: "";
+  position: absolute;
+  inset: 33% 10% 14% 42%;
+  background: repeating-linear-gradient(#ebcfb3 0 9%, transparent 9% 30%);
+}
+.browser-art svg {
+  position: absolute;
+  stroke-width: 1.5;
+}
+.browser-art svg:first-of-type {
+  left: 8%;
+  top: 30%;
+  width: 26%;
+  height: 48%;
+}
+.browser-art svg:nth-of-type(2) {
+  right: 3%;
+  top: -15%;
+  width: 25%;
+  height: 50%;
+  color: #c45334;
+  transform: rotate(13deg);
+}
+.browser-art svg:last-child {
+  right: -6%;
+  bottom: -12%;
+  width: 28%;
+  height: 43%;
+  color: #306859;
+  background: #bce6cd;
+  padding: 4%;
+  border-radius: 24%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slides[data-dragging="false"] .slide {
+    transition: transform 0.6s ease;
+  }
+}
+@media (max-width: 650px) {
+  .project-row {
+    padding: 16px;
+    gap: 10px;
+  }
+  .project-row img,
+  .project-row i {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+  .project-row h2 {
+    font-size: 16px;
+  }
+  .project-row p {
+    font-size: 13px;
+  }
+  .project-row > svg {
+    width: 16px;
+  }
+  .slide p {
+    max-width: 100%;
+  }
+  .slide-title {
+    font-size: clamp(29px, 8vw, 40px);
+    margin: 10px 0;
+  }
+  .hero-art {
+    width: 100%;
+    height: 55%;
+    top: auto;
+    bottom: 0;
+    padding: 0;
+  }
+  .slide:after {
+    background: linear-gradient(var(--sky) 49%, transparent 64%);
+  }
+  .pager {
+    top: 178px;
+    bottom: auto;
+    left: 6%;
+  }
+  .dish img {
+    width: min(46%, 170px);
+  }
+  .scope svg {
+    width: min(78%, 310px);
+  }
+  .browser-art {
+    width: min(66%, 240px);
   }
 }

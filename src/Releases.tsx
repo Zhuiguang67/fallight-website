@@ -10,19 +10,19 @@ import {
 export function Releases() {
   return (
     <div className="releases">
-      <a href="#" className="back">
+      <a href="#releases" className="back">
         <ArrowLeft size={17} />
-        返回首页
+        返回软件发布中心
       </a>
-      <h1>软件发布中心</h1>
+      <h1>吃了吗</h1>
       <article className="release">
         <div className="app-info">
           <img width="84" height="84" alt="" src="/downloads/chilema.png" />
           <div>
             <h2>
-              吃了吗 <span>v5.0</span>
+              AI 饮食助手 <span>v5.0</span>
             </h2>
-            <p>AI 饮食助手</p>
+            <p>安卓版与网页版</p>
           </div>
           <div className="download">
             <a href="/chilema/">

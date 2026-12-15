@@ -15,7 +15,7 @@ npm run dev
 
 [创作空间](https://fallight.top/#notes) 沿用原知识库链接，支持按知识笔记、视觉作品和其他创作筛选。壁纸在 `src/Studio.tsx` 中登记，原图放在 `src/art/`，可选用同名 WebP 做缩略图。只展示构建时存在原图的作品。点击作品可全屏预览，按 Esc 或点击关闭按钮返回，下载保留 PNG 原文件。
 
-[实验室](https://fallight.top/#lab) 收录串联 RLC 模拟器。输入为 1 V 阶跃，电容初始电压和电感初始电流均为零。拖动滑块或切换阻尼预设，观察电容电压、极点和储能随参数的变化。调节时间按进入并保持在终值 ±2% 内计算。界面在 `src/Lab.tsx`，模型与画布绘制在 `src/rlc.ts`，全部计算在浏览器内完成。
+[实验室](https://fallight.top/#lab) 收录[串联 RLC 模拟器](https://fallight.top/#lab/rlc)。输入为 1 V 阶跃，电容初始电压和电感初始电流均为零。拖动滑块或切换阻尼预设，观察电容电压、极点和储能随参数的变化。调节时间按进入并保持在终值 ±2% 内计算。界面在 `src/Lab.tsx`，模型与画布绘制在 `src/rlc.ts`，全部计算在浏览器内完成。
 
 ## 工具箱
 
@@ -29,7 +29,7 @@ npm run dev
 
 自动模式由独立的 chilema-meals-v5 Worker 提供。其允许列表包含 https://fallight.top。若网站域名变化，需同步检查该服务的来源配置。本站推送只更新静态资源。网页历史保存在浏览器中，免费额度用尽时应用会回退到本地菜谱。
 
-[软件发布中心](https://fallight.top/#releases) 提供「吃了吗」安卓 APK。更新时将检查过的签名 APK 放在 public/downloads，使用新版本号命名。同步更新 public/_headers 的下载响应头、src/main.tsx 的首页入口以及 src/Releases.tsx 的版本、文件大小和 SHA-256。运行下方测试核对下载内容。请勿提交包含密钥的演示网页、环境文件或签名私钥。
+[软件发布中心](https://fallight.top/#releases) 提供[吃了吗](https://fallight.top/#releases/chilema)安卓 APK 和网页版。更新时将检查过的签名 APK 放在 public/downloads，使用新版本号命名。同步更新 public/_headers 的下载响应头、src/Catalog.tsx 的项目简介以及 src/Releases.tsx 的版本、文件大小和 SHA-256。运行下方测试核对下载内容。请勿提交包含密钥的演示网页、环境文件或签名私钥。
 
 ## 发布前检查
 
@@ -40,6 +40,8 @@ npm run check:worker
 ```
 
 构建先检查类型，再生成 dist。Playwright 自动启动生产预览服务，需要本机有 Edge 且 4175 端口空闲。其他系统可执行 `npx playwright install chromium` 并设置环境变量 `BROWSER_CHANNEL=chromium`。测试覆盖 360、768、1440 像素宽度、主题记忆及四个模块导航。最后一步用 Wrangler 模拟部署，不上传文件。手动预览用 `npm run preview`。
+
+首页轮播在 `src/Carousel.tsx`，每 5 秒切换，支持左右滑动、方向键和暂停。实验室和软件发布中心共用 `src/Catalog.tsx`。新增项目时在 projects 中登记所属分区、图标、简介、唯一链接和对应详情组件。
 
 ## Cloudflare 部署
 

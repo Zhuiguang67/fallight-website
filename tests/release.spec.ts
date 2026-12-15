@@ -7,8 +7,14 @@ for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: width === 768 ? "dark" : "light" });
     await page.goto("/");
-    await page.getByText("软件发布中心", { exact: true }).click();
+    await page
+      .locator("nav")
+      .getByText("软件发布中心", { exact: true })
+      .click();
     await expect(page).toHaveURL(/#releases$/);
+    await expect(page.locator(".download")).toHaveCount(0);
+    await page.getByRole("link", { name: /吃了吗/ }).click();
+    await expect(page).toHaveURL(/#releases\/chilema$/);
     await page.reload();
     await expect(page.getByRole("heading", { name: /吃了吗/ })).toBeVisible();
     await expect(page.getByText("正在筹备中", { exact: false })).toHaveCount(0);

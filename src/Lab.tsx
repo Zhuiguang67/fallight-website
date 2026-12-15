@@ -82,13 +82,12 @@ export function Lab({ dark }: { dark: boolean }) {
   );
   return (
     <div className="tools rlc">
-      <a href="#" className="back">
+      <a href="#lab" className="back">
         <ArrowLeft size={17} />
-        返回首页
+        返回实验室
       </a>
       <div className="lab-heading">
-        <h1>实验室</h1>
-        <h2>串联 RLC 模拟器</h2>
+        <h1>串联 RLC 模拟器</h1>
       </div>
       <div className="lab-grid">
         <article className="controls">

@@ -1,0 +1,65 @@
+import { test, expect } from "@playwright/test";
+for (const width of [360, 900, 1440]) {
+  test("carousel " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.emulateMedia({
+      reducedMotion: "reduce",
+      colorScheme: width === 900 ? "dark" : "light",
+    });
+    await page.goto("/");
+    const hero = page.locator(".carousel");
+    const drag = async (dx: number) => {
+      const box = (await hero.boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.7);
+      await page.mouse.down();
+      await page.mouse.move(
+        box.x + box.width / 2 + dx,
+        box.y + box.height * 0.7,
+        { steps: 6 },
+      );
+      await page.mouse.up();
+    };
+    await drag(-100);
+    await expect(page.locator(".tools-slide")).not.toHaveAttribute("inert", "");
+    await drag(100);
+    await expect(page.locator(".home-slide")).not.toHaveAttribute("inert", "");
+    await expect(page).toHaveURL(/\/$/);
+    for (const [name, route] of [
+      ["工具箱", "tools"],
+      ["创作空间", "notes"],
+      ["实验室", "lab"],
+      ["软件发布中心", "releases"],
+    ]) {
+      await page.getByRole("button", { name: "显示" + name }).click();
+      await hero.screenshot({ path: "test-results/" + route + width + ".png" });
+      await page
+        .locator("." + route + "-slide")
+        .click({ position: { x: 30, y: 100 }, timeout: 2500 });
+      await expect(page).toHaveURL(new RegExp("#" + route + "$"));
+      await expect(page.locator("h1")).toHaveText(name);
+      if (route === "lab" || route === "releases") {
+        await page.locator(".project-row").click();
+        await expect(page.locator("h1")).toHaveText(
+          route === "lab" ? "串联 RLC 模拟器" : "吃了吗",
+        );
+        await page.getByText("返回" + name).click();
+        await expect(page.locator(".project-row")).toBeVisible();
+      }
+      await page.getByText("返回首页").click();
+    }
+  });
+}
+test("5 second rotation and pause", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/");
+  await page.getByText("你好，我是坠光").waitFor();
+  await page.clock.fastForward(5100);
+  await expect(
+    page.getByRole("button", { name: "显示工具箱" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "暂停轮播" }).click();
+  await page.clock.fastForward(6000);
+  await expect(
+    page.getByRole("button", { name: "显示工具箱" }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
