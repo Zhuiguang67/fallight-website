@@ -81,10 +81,10 @@ test("homepage elements reappear in order on return", async ({ page }) => {
       ".home-sequence > .carousel, .home-sequence > h2, .home-sequence > nav a",
     )
     .evaluateAll((els) => els.map((el) => getComputedStyle(el).animationDelay));
-  expect(delays).toEqual(["0s", "0.4s", "0.7s", "1s", "1.3s", "1.6s"]);
+  expect(delays).toEqual(["0s", "0.2s", "0.38s", "0.56s", "0.74s", "0.92s"]);
   await expect(page.locator(".home-sequence > .carousel")).toHaveCSS(
     "animation-duration",
-    "0.85s",
+    "0.6s",
   );
   await page.locator("nav a").nth(2).click();
   await page.goBack();

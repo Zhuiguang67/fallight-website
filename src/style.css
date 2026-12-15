@@ -96,22 +96,22 @@ html[data-wipe="light"]::view-transition-new(root) {
   .home-sequence > .carousel,
   .home-sequence > h2,
   .home-sequence > nav a {
-    animation: home-appear 850ms ease-out both;
+    animation: home-appear 600ms ease-out both;
   }
   .home-sequence > h2 {
-    animation-delay: 400ms;
+    animation-delay: 200ms;
   }
   .home-sequence > nav a:nth-child(1) {
-    animation-delay: 700ms;
+    animation-delay: 380ms;
   }
   .home-sequence > nav a:nth-child(2) {
-    animation-delay: 1000ms;
+    animation-delay: 560ms;
   }
   .home-sequence > nav a:nth-child(3) {
-    animation-delay: 1300ms;
+    animation-delay: 740ms;
   }
   .home-sequence > nav a:nth-child(4) {
-    animation-delay: 1600ms;
+    animation-delay: 920ms;
   }
 }
 .page {
