@@ -99,6 +99,13 @@ function App() {
         <button
           aria-label={dark ? "切换浅色模式" : "切换深色模式"}
           onClick={toggle}
+          onPointerDown={(event) => {
+            if (event.pointerType === "touch")
+              event.currentTarget.dataset.pressed = "true";
+          }}
+          onPointerUp={(event) => delete event.currentTarget.dataset.pressed}
+          onPointerCancel={(event) => delete event.currentTarget.dataset.pressed}
+          onPointerLeave={(event) => delete event.currentTarget.dataset.pressed}
         >
           {dark ? <Sun /> : <Moon />}
         </button>

@@ -142,3 +142,37 @@ test("touch cards press down and mobile theme reveal is slower", async ({
     await context.close();
   }
 });
+
+test("theme button gives touch feedback without a blue highlight", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    colorScheme: "light",
+    reducedMotion: "no-preference",
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    const button = page.getByRole("button", { name: "切换深色模式" });
+    await expect(button).toHaveCSS("-webkit-tap-highlight-color", "rgba(0, 0, 0, 0)");
+    const box = (await button.boundingBox())!;
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }],
+    });
+    await expect(button).toHaveCSS("transform", "matrix(0.92, 0, 0, 0.92, 1, 1)");
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchCancel",
+      touchPoints: [],
+    });
+    await expect(button).not.toHaveAttribute("data-pressed", "true");
+    await button.tap();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  } finally {
+    await context.close();
+  }
+});
