@@ -96,6 +96,15 @@ test("homepage elements reappear in order on return", async ({ page }) => {
   );
 });
 
+test("section icons use matching illustration artwork", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("nav a img")).toHaveCount(4);
+  await expect(page.locator("nav a img").first()).toHaveAttribute("src", /toolbox\.svg/);
+  await expect(page.locator("nav a img").nth(1)).toHaveAttribute("src", /pencil\.svg/);
+  await expect(page.locator("nav a img").nth(2)).toHaveAttribute("src", /rlc-vt\.svg/);
+  await expect(page.locator("nav a img").nth(3)).toHaveAttribute("src", /chilema\.png/);
+});
+
 test("touch cards press down and mobile theme reveal is slower", async ({
   browser,
 }) => {

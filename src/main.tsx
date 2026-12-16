@@ -5,9 +5,6 @@ import {
   Sun,
   Moon,
   ArrowUpRight,
-  BookOpen,
-  FlaskConical,
-  Toolbox,
 } from "lucide-react";
 import { Carousel } from "./Carousel";
 import { Catalog, projects } from "./Catalog";
@@ -21,10 +18,13 @@ import "./style.css";
 function NoodleIcon() {
   return <img width="46" height="46" src="/downloads/chilema.png" alt="" />;
 }
+function SectionIcon({ src }: { src: string }) {
+  return <img width="46" height="46" src={src} alt="" />;
+}
 const sections = [
-  ["tools", "工具箱", "实用工具与效率插件", Toolbox, "#d97732"],
-  ["notes", "创作空间", "知识笔记与创意作品", BookOpen, "#498a76"],
-  ["lab", "实验室", "交互模拟与技术探索", FlaskConical, "#8766bc"],
+  ["tools", "工具箱", "实用工具与效率插件", () => <SectionIcon src="/icons/toolbox.svg" />, "#d97732"],
+  ["notes", "创作空间", "知识笔记与创意作品", () => <SectionIcon src="/icons/pencil.svg" />, "#498a76"],
+  ["lab", "实验室", "交互模拟与技术探索", () => <SectionIcon src="/icons/rlc-vt.svg" />, "#8766bc"],
   ["releases", "软件发布中心", "应用发布与版本更新", NoodleIcon, "#ffad59"],
 ] as const;
 const media = matchMedia("(prefers-color-scheme: dark)");
