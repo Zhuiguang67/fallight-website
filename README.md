@@ -1,6 +1,14 @@
 # Fallight
 
-[fallight.top](https://fallight.top) 的个人主页。前端使用 React、TypeScript 与 Vite，Cloudflare Workers Static Assets 直接提供静态文件。无需数据库、后端脚本或运行时密钥。
+[fallight.top](https://fallight.top) 的个人主页。前端使用 React、TypeScript 与 Vite，Cloudflare Workers Static Assets 提供静态文件。访客留言板使用 Worker 和 SQLite Durable Object 保存留言、昵称、头像与点赞。
+
+## 访客留言板
+
+主页入口为 `/#guestbook`。访客首次发表时绑定昵称并随机分配头像颜色，之后通过浏览器的 HttpOnly Cookie 识别。清除 Cookie 或更换浏览器会产生新身份。支持按最新和最多赞筛选，时间显示到分钟。留言内容以文本显示。
+
+本地 `npm run dev` 使用 `.local/guestbook.json` 保存预览数据，该文件被 Git 忽略，发布时不会上传。生产数据保存在独立的 SQLite Durable Object。使用 `npx wrangler dev` 可在本地验证 Worker，运行前先执行 `npm run build`。
+
+Cloudflare 免费计划支持 SQLite Durable Objects，使用量受免费额度限制。公开留言仍可能被滥用，建议持续检查用量并按需增加审核机制。部署配置仅添加留言存储和 API，不声明域名路由。
 
 ## 本地开发
 

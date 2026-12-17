@@ -46,7 +46,7 @@ export function Contact() {
             <div><dt>QQ邮箱</dt><dd><a href="mailto:706159487@qq.com">706159487@qq.com</a></dd></div>
             <div><dt>Google邮箱</dt><dd><a href="mailto:zhuiguang18@gmail.com">zhuiguang18@gmail.com</a></dd></div>
             <div><dt>微信</dt><dd>zkx188016</dd></div>
-            <div><dt>QQ</dt><dd>706519487</dd></div>
+            <div><dt>QQ</dt><dd>706159487</dd></div>
             <div><dt>X</dt><dd><a href="https://x.com/GZhuiesg6" target="_blank" rel="noreferrer">GZhuiesg6</a></dd></div>
             <div><dt>INS</dt><dd><a href="https://www.instagram.com/fallight111/" target="_blank" rel="noreferrer">fallight111</a></dd></div>
           </dl>

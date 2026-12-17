@@ -30,7 +30,7 @@ html {
   mix-blend-mode: normal;
 }
 html[data-wipe="dark"]::view-transition-new(root) {
-  animation: reveal-dark 1s cubic-bezier(0.45, 0, 0.15, 1) both;
+  animation: reveal-vertical-dark 1.667s cubic-bezier(0.45, 0, 0.15, 1) both;
   mask-image: linear-gradient(
     to bottom,
     black calc(var(--edge) - 20%),
@@ -38,7 +38,7 @@ html[data-wipe="dark"]::view-transition-new(root) {
   );
 }
 html[data-wipe="light"]::view-transition-new(root) {
-  animation: reveal-light 1s cubic-bezier(0.45, 0, 0.15, 1) both;
+  animation: reveal-vertical-light 1.667s cubic-bezier(0.45, 0, 0.15, 1) both;
   mask-image: linear-gradient(
     to top,
     black calc(var(--edge) - 20%),
@@ -50,7 +50,7 @@ html[data-wipe="light"]::view-transition-new(root) {
   inherits: false;
   initial-value: 0%;
 }
-@keyframes reveal-dark {
+@keyframes reveal-vertical-dark {
   from {
     --edge: -20%;
   }
@@ -58,12 +58,51 @@ html[data-wipe="light"]::view-transition-new(root) {
     --edge: 120%;
   }
 }
-@keyframes reveal-light {
+@keyframes reveal-vertical-light {
   from {
     --edge: -20%;
   }
   to {
     --edge: 120%;
+  }
+}
+@supports (mask-image: conic-gradient(from 0deg at 0% 50%, black, transparent)) {
+  @property --sweep-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  html[data-wipe="dark"]::view-transition-new(root) {
+    animation-name: reveal-dark;
+    --pivot-distance: max(150vw, 150vh);
+    --sweep-half: atan2(50vh, var(--pivot-distance));
+    mask-image: conic-gradient(
+      from calc(90deg - var(--sweep-half) - 3deg) at calc(-1 * var(--pivot-distance)) 50%,
+      black 0deg,
+      black calc(var(--sweep-angle) - 1.5deg),
+      transparent calc(var(--sweep-angle) + 1.5deg),
+      transparent 360deg
+    );
+  }
+  html[data-wipe="light"]::view-transition-new(root) {
+    animation-name: reveal-light;
+    --pivot-distance: max(150vw, 150vh);
+    --sweep-half: atan2(50vh, var(--pivot-distance));
+    mask-image: conic-gradient(
+      from calc(270deg - var(--sweep-half) - 3deg) at calc(100vw + var(--pivot-distance)) 50%,
+      black 0deg,
+      black calc(var(--sweep-angle) - 1.5deg),
+      transparent calc(var(--sweep-angle) + 1.5deg),
+      transparent 360deg
+    );
+  }
+  @keyframes reveal-dark {
+    from { --sweep-angle: 0deg; }
+    to { --sweep-angle: calc(2 * var(--sweep-half) + 6deg); }
+  }
+  @keyframes reveal-light {
+    from { --sweep-angle: 0deg; }
+    to { --sweep-angle: calc(2 * var(--sweep-half) + 6deg); }
   }
 }
 * {
@@ -373,9 +412,15 @@ nav a:active {
   }
 }
 @media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
-  html[data-wipe="dark"]::view-transition-new(root),
-  html[data-wipe="light"]::view-transition-new(root) {
+  html[data-wipe="dark"]::view-transition-new(root) {
+    animation-name: reveal-vertical-dark;
     animation-duration: 1.333s;
+    mask-image: linear-gradient(to bottom, black calc(var(--edge) - 20%), transparent calc(var(--edge) + 20%));
+  }
+  html[data-wipe="light"]::view-transition-new(root) {
+    animation-name: reveal-vertical-light;
+    animation-duration: 1.333s;
+    mask-image: linear-gradient(to top, black calc(var(--edge) - 20%), transparent calc(var(--edge) + 20%));
   }
 }
 @media ((hover: none) or (pointer: coarse)) and (prefers-reduced-motion: no-preference) {

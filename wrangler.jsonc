@@ -2,5 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fallight-website",
   "compatibility_date": "2026-06-01",
-  "assets": { "directory": "./dist" },
+  "main": "./worker/index.ts",
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/guestbook/*"] },
+  "durable_objects": {
+    "bindings": [{ "name": "GUESTBOOK", "class_name": "GuestbookStore" }]
+  },
+  "migrations": [{ "tag": "guestbook-v1", "new_sqlite_classes": ["GuestbookStore"] }],
 }

@@ -5,6 +5,7 @@ import {
   Sun,
   Moon,
   ArrowUpRight,
+  MessagesSquare,
 } from "lucide-react";
 import { Carousel } from "./Carousel";
 import { Catalog, projects } from "./Catalog";
@@ -12,6 +13,7 @@ import { Catalog, projects } from "./Catalog";
 import { Tools } from "./Tools";
 import { Studio } from "./Studio";
 import { Contact } from "./Contact";
+import { Guestbook } from "./Guestbook";
 
 import { usePageTransition } from "./usePageTransition";
 import "./style.css";
@@ -38,6 +40,7 @@ function App() {
     detail ? detail.group === id : hash === "#" + id,
   );
   const route = current?.[0];
+  const guestbook = hash === "#guestbook";
   useEffect(() => {
     const titles = {
       tools: "工具箱 · Fallight",
@@ -45,12 +48,12 @@ function App() {
       notes: "创作空间 · Fallight",
       releases: "软件发布中心 · Fallight",
     };
-    document.title = detail
+    document.title = guestbook ? "留言板 · Fallight" : detail
       ? detail.title + " · " + titles[detail.group]
       : route
         ? titles[route]
         : "Fallight · 坠光的个人主页";
-  }, [route, detail]);
+  }, [route, detail, guestbook]);
   useEffect(() => {
     function change() {
       setSystem(media.matches);
@@ -113,8 +116,8 @@ function App() {
         </button>
       </header>
       <div ref={pageRef} className="page">
-        <main className={!route && !detail ? "home-sequence" : undefined}>
-          {detail ? (
+        <main className={!route && !detail && !guestbook ? "home-sequence" : undefined}>
+          {guestbook ? <Guestbook /> : detail ? (
             <detail.Page dark={dark} />
           ) : (
             <>
@@ -157,6 +160,10 @@ function App() {
                   </a>
                 ))}
               </nav>
+              <a className="guestbook-entry" href="#guestbook">
+                <span className="guestbook-entry-icon"><MessagesSquare size={19} /></span>
+                访客留言板 <ArrowUpRight size={18} />
+              </a>
             </>
           )}
         </main>
