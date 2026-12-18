@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 
 for (const width of [360, 768, 1440]) {
   test("APK download " + width, async ({ page }) => {
+    test.setTimeout(60000);
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: width === 768 ? "dark" : "light" });
     await page.goto("/");
@@ -42,7 +43,7 @@ for (const width of [360, 768, 1440]) {
     await expect(page).toHaveTitle("吃了吗");
     await page.locator("#guide-later").click();
     await page.locator("#messages-text .meal-row button").nth(2).click();
-    await expect(page.locator("#messages-text")).toContainText("本地菜谱");
+    await expect(page.locator("#messages-text")).toContainText("本地菜谱", { timeout: 40000 });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);

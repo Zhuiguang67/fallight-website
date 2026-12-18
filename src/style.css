@@ -1235,3 +1235,10 @@ summary:hover {
     width: min(66%, 240px);
   }
 }
+
+.film-slide:after {
+  background: linear-gradient(90deg, var(--sky) 38%, transparent 70%);
+}
+@media (max-width: 650px) {
+  .film-slide:after { background: linear-gradient(var(--sky) 148px, transparent 198px); }
+}

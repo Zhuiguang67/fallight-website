@@ -17,6 +17,7 @@ const slides = [
     "你好，我是坠光",
     "在这里，记录学习的足迹，分享自己做的小工具。",
   ],
+  ["film", "Fallight · 余晖", "网站宣传短片", "走进 Fallight 的光影与交互动效。"],
   [
     "tools",
     "工具箱",
@@ -40,6 +41,7 @@ const slides = [
 const count = slides.length;
 function Graphic({ id, dark }: { id: string; dark: boolean }) {
   if (id === "home") return <Landscape dark={dark} />;
+  if (id === "film") return <img className="hero-art" src="/films/afterlight-cover.jpg" alt="" />;
   if (id === "notes") return <img className="hero-art" src={artwork} alt="" />;
   if (id === "releases")
     return (
@@ -224,7 +226,7 @@ export function Carousel({ dark }: { dark: boolean }) {
           return (
             <Tag
               key={id}
-              href={i ? "#" + id : undefined}
+              href={i ? "#" + (id === "film" ? "notes" : id) : undefined}
               className={"slide " + id + "-slide"}
               inert={i !== index}
               style={{

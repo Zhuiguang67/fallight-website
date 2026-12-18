@@ -18,7 +18,7 @@ for (const width of [360, 900, 1440]) {
     );
     await hero.getByRole("button", { name: "下一张" }).click();
     await expect(hero.locator(".home-slide")).not.toHaveAttribute("inert", "");
-    await expect(pager.getByRole("button")).toHaveCount(5);
+    await expect(pager.getByRole("button")).toHaveCount(6);
     await expect(pager).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(pager).toHaveCSS("backdrop-filter", "none");
     const frame = (await hero.boundingBox())!;
@@ -45,7 +45,7 @@ for (const width of [360, 900, 1440]) {
       await page.mouse.up();
     };
     await drag(-100);
-    await expect(page.locator(".tools-slide")).not.toHaveAttribute("inert", "");
+    await expect(page.locator(".film-slide")).not.toHaveAttribute("inert", "");
     await drag(100);
     await expect(page.locator(".home-slide")).not.toHaveAttribute("inert", "");
     await expect(page).toHaveURL(/\/$/);
@@ -90,19 +90,19 @@ test("5 second rotation", async ({ page }) => {
     "0.7s",
   );
   await expect(
-    page.getByRole("button", { name: "显示工具箱" }),
+    page.getByRole("button", { name: "显示Fallight · 余晖" }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.clock.fastForward(5100);
   await expect(
-    page.getByRole("button", { name: "显示创作空间" }),
+    page.getByRole("button", { name: "显示工具箱" }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.locator(".carousel").hover();
   await page.getByRole("button", { name: "下一张" }).click();
-  await expect(page.locator(".lab-slide")).toHaveCSS(
+  await expect(page.locator(".notes-slide")).toHaveCSS(
     "transition-duration",
     "0.5s",
   );
-  await expect(page.locator(".lab-slide")).not.toHaveAttribute("inert", "");
+  await expect(page.locator(".notes-slide")).not.toHaveAttribute("inert", "");
 });
 
 test("desktop arrows fade when entering and leaving", async ({
@@ -152,7 +152,7 @@ test("desktop wheel only changes slides over the carousel", async ({
   await hero.hover();
   await page.mouse.wheel(0, 100);
   await page.mouse.wheel(0, 100);
-  await expect(hero.locator(".tools-slide")).not.toHaveAttribute("inert", "");
+  await expect(hero.locator(".film-slide")).not.toHaveAttribute("inert", "");
   expect(await page.evaluate(() => scrollY)).toBe(0);
   await page.waitForTimeout(600);
   await page.mouse.wheel(0, -100);

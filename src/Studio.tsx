@@ -9,6 +9,7 @@ import {
   Images,
 } from "lucide-react";
 import "./studio.css";
+import { FilmFeature } from "./FilmFeature";
 import { touchFeedback } from "./touchFeedback";
 
 const categories = ["全部", "知识笔记", "视觉作品", "其他创作"] as const;
@@ -130,6 +131,7 @@ export function Studio() {
         ))}
       </div>
       <div key={category} className="studio-content">
+        {visual && <FilmFeature />}
         {visual && wallpapers.length ? (
           <div className="art-grid">
             {wallpapers.map((item) => (

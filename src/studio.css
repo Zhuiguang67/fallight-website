@@ -207,3 +207,33 @@ html:has(.art-viewer[open]) {
     animation: first-visit 0.6s ease-out;
   }
 }
+
+.film-feature {
+  overflow: hidden;
+  margin-bottom: 22px;
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.film-feature video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #101725;
+  object-fit: contain;
+}
+.film-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+}
+.film-caption h3, .film-caption a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.film-caption small, .film-caption a { color: var(--sub); }
+.film-caption a { white-space: nowrap; min-height: 40px; }
+.film-caption a:hover { color: var(--accent); }
