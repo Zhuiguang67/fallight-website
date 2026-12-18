@@ -75,9 +75,9 @@ html[data-wipe="light"]::view-transition-new(root) {
   html[data-wipe="dark"]::view-transition-new(root) {
     animation-name: reveal-dark;
     --pivot-distance: max(150vw, 150vh);
-    --sweep-half: atan2(50vh, var(--pivot-distance));
+    --sweep-range: atan2(100vh, var(--pivot-distance));
     mask-image: conic-gradient(
-      from calc(90deg - var(--sweep-half) - 3deg) at calc(-1 * var(--pivot-distance)) 50%,
+      from calc(90deg - var(--sweep-range) - 3deg) at calc(-1 * var(--pivot-distance)) 100%,
       black 0deg,
       black calc(var(--sweep-angle) - 1.5deg),
       transparent calc(var(--sweep-angle) + 1.5deg),
@@ -87,9 +87,9 @@ html[data-wipe="light"]::view-transition-new(root) {
   html[data-wipe="light"]::view-transition-new(root) {
     animation-name: reveal-light;
     --pivot-distance: max(150vw, 150vh);
-    --sweep-half: atan2(50vh, var(--pivot-distance));
+    --sweep-range: atan2(100vh, var(--pivot-distance));
     mask-image: conic-gradient(
-      from calc(270deg - var(--sweep-half) - 3deg) at calc(100vw + var(--pivot-distance)) 50%,
+      from 267deg at calc(100vw + var(--pivot-distance)) 100%,
       black 0deg,
       black calc(var(--sweep-angle) - 1.5deg),
       transparent calc(var(--sweep-angle) + 1.5deg),
@@ -98,11 +98,11 @@ html[data-wipe="light"]::view-transition-new(root) {
   }
   @keyframes reveal-dark {
     from { --sweep-angle: 0deg; }
-    to { --sweep-angle: calc(2 * var(--sweep-half) + 6deg); }
+    to { --sweep-angle: calc(var(--sweep-range) + 6deg); }
   }
   @keyframes reveal-light {
     from { --sweep-angle: 0deg; }
-    to { --sweep-angle: calc(2 * var(--sweep-half) + 6deg); }
+    to { --sweep-angle: calc(var(--sweep-range) + 6deg); }
   }
 }
 * {
